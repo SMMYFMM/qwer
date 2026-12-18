@@ -2,7 +2,7 @@
 
 面向 **Android 9（API 28）横屏车机** 的性能监控与后台记录应用，针对 **1920×720 / 10.2 英寸** 屏幕做了专门布局与 DPI 自适应，视觉采用 2026 主流的深色玻璃拟态 + 高对比霓虹数据色风格。
 
-- 安装包：[dist/CarPerf-1.0.0.apk](dist/CarPerf-1.0.0.apk)（12 MB，debug 签名，可直接侧载）
+- 安装包：[/workspace/CarPerf-1.0.0.apk](../CarPerf-1.0.0.apk) 或 [dist/CarPerf-1.0.0.apk](dist/CarPerf-1.0.0.apk)（2.3 MB，release 构建 + R8 压缩资源裁剪，使用 debug 密钥签名，可直接侧载）
 - 包名：`com.carperf.monitor` · 版本：`1.0.0` · minSdk 28 · targetSdk 34 · compileSdk 35
 
 ---
@@ -174,7 +174,7 @@ gradle assembleDebug testDebugUnitTest
 `-Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=18080 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=18080`
 
 已在当前环境完成：
-- `assembleDebug` 构建成功，APK 已生成（12 MB，组件类名与权限经 `aapt2 dump badging` 核对）。
+- `assembleDebug` / `assembleRelease` 构建成功，APK 已生成（release 精简版 2.3 MB，组件类名、签名与权限经 `aapt2 dump badging`、`apksigner verify`、`dexdump` 核对）。
 - `testDebugUnitTest` 13 项全部通过（CPU 解析/占用、meminfo、温度归一化、GPU 归一化、电池解析、loadavg、格式化、CSV 转义）。
 - `lintDebug` 通过（无 error，仅中文硬编码、小字号、未使用资源等 warning）。
 
