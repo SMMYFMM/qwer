@@ -450,13 +450,13 @@
                         style="@style/Text.SettingTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="显示每核频率" />
+                        android:text="显示每核负载" />
 
                     <TextView
                         style="@style/Text.SettingDesc"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="胶囊与仪表盘样式底部显示每个 CPU 核心的实时频率" />
+                        android:text="胶囊与仪表盘样式底部显示每个 CPU 核心的实时负载百分比" />
                 </LinearLayout>
 
                 <com.google.android.material.materialswitch.MaterialSwitch

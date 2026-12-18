@@ -67,7 +67,7 @@ public class SettingsPanel {
     private final SegmentedControl segStyle;
     private final View swBoot;
     private final View swOverlay;
-    private final View swCoreFreq;
+    private final View swCoreLoads;
     private final View swNet;
     private final View swLock;
     private final com.google.android.material.slider.Slider sliderAlpha;
@@ -117,7 +117,7 @@ public class SettingsPanel {
         segStyle = root.findViewById(R.id.seg_overlay_style);
         swBoot = root.findViewById(R.id.sw_boot);
         swOverlay = root.findViewById(R.id.sw_overlay);
-        swCoreFreq = root.findViewById(R.id.sw_spark);
+        swCoreLoads = root.findViewById(R.id.sw_spark);
         swNet = root.findViewById(R.id.sw_net);
         swLock = root.findViewById(R.id.sw_lock);
         sliderAlpha = root.findViewById(R.id.slider_alpha);
@@ -239,13 +239,13 @@ public class SettingsPanel {
             updatePreview(store.getLastSnapshot(), store.getHistoryCopy());
         });
 
-        swCoreFreq.setOnClickListener(v -> {
+        swCoreLoads.setOnClickListener(v -> {
             if (loading) {
                 return;
             }
-            boolean checked = ((android.widget.CompoundButton) swCoreFreq).isChecked();
-            prefs.setOverlayShowCoreFreqs(checked);
-            preview.setShowCoreFreqs(checked);
+            boolean checked = ((android.widget.CompoundButton) swCoreLoads).isChecked();
+            prefs.setOverlayShowCoreLoads(checked);
+            preview.setShowCoreLoads(checked);
             host.onConfigChanged();
         });
 
@@ -347,7 +347,7 @@ public class SettingsPanel {
         // 默认索引 1 对应 100%
         segStyle.setSelectedIndex(prefs.overlayStyle());
         ((android.widget.CompoundButton) swBoot).setChecked(prefs.autoRecordOnBoot());
-        ((android.widget.CompoundButton) swCoreFreq).setChecked(prefs.overlayShowCoreFreqs());
+        ((android.widget.CompoundButton) swCoreLoads).setChecked(prefs.overlayShowCoreLoads());
         ((android.widget.CompoundButton) swNet).setChecked(prefs.overlayShowNet());
         ((android.widget.CompoundButton) swLock).setChecked(prefs.overlayLocked());
 
@@ -369,7 +369,7 @@ public class SettingsPanel {
         tvMem.setText(Math.round(mem) + "%");
 
         preview.setStyle(prefs.overlayStyle());
-        preview.setShowCoreFreqs(prefs.overlayShowCoreFreqs());
+        preview.setShowCoreLoads(prefs.overlayShowCoreLoads());
         preview.setShowNet(prefs.overlayShowNet());
         preview.setThresholds(temp, mem);
         loading = false;
@@ -439,7 +439,7 @@ public class SettingsPanel {
             h = demo;
         }
         preview.setStyle(prefs.overlayStyle());
-        preview.setShowCoreFreqs(prefs.overlayShowCoreFreqs());
+        preview.setShowCoreLoads(prefs.overlayShowCoreLoads());
         preview.setShowNet(prefs.overlayShowNet());
         preview.setThresholds(prefs.tempThreshold(), prefs.memThreshold());
         preview.setRecording(prefs.recording());

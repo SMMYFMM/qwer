@@ -109,9 +109,9 @@ public class OverlayView extends View {
             return 52f;
         }
         if (mode == Prefs.STYLE_CAPSULE) {
-            return 112f;
+            return 122f;
         }
-        return 224f;
+        return 214f;
     }
 
     public void setStyle(int mode) {
@@ -247,17 +247,6 @@ public class OverlayView extends View {
         drawGlass(c, w, h, 22f);
         MetricSnapshot s = snapshot;
 
-        drawGlowDot(c, 18f, 18f, 3f, recording ? COLOR_DANGER : COLOR_CYAN);
-        drawSpacedText(c, "CARPERF", 27f, 21.4f, 9f, COLOR_DIM, tfBold, 0.12f, Paint.Align.LEFT);
-
-        String st = recording ? "REC" : "LIVE";
-        int stColor = recording ? COLOR_DANGER : COLOR_CYAN;
-        drawText(c, st, w - 16f, 21.4f, 9f, stColor, tfBold, Paint.Align.RIGHT);
-        float stW = measure(st, 9f, tfBold);
-        if (recording) {
-            drawGlowDot(c, w - 16f - stW - 7f, 18f, 2.2f, COLOR_DANGER);
-        }
-
         float colW = (w - 32f) / 3f;
         String[] labels = {"CPU", "内存", "温度"};
         String[] values = new String[3];
@@ -272,39 +261,29 @@ public class OverlayView extends View {
 
         for (int i = 0; i < 3; i++) {
             float x = 16f + colW * i;
-            drawText(c, labels[i], x, 41f, 9.5f, COLOR_DIM, tfMed, Paint.Align.LEFT);
-            drawText(c, values[i], x, 65f, 23f, colors[i], tfBold, Paint.Align.LEFT);
+            drawText(c, labels[i], x, 24f, 10.5f, COLOR_DIM, tfMed, Paint.Align.LEFT);
+            drawText(c, values[i], x, 58f, 28f, colors[i], tfBold, Paint.Align.LEFT);
         }
 
         if (showCoreLoads) {
-            drawCoreLoads(c, 16f, 76f, showNet ? 224f : w - 32f, 27f, s, false);
-        } else if (s != null) {
-            String info = "平均负载 " + loadPercent(s) + " · " + s.coreCount + " 核";
-            drawText(c, info, 16f, 96f, 9.5f, COLOR_MUTE, tfMed, Paint.Align.LEFT);
+            drawCoreLoads(c, 16f, 66f, showNet ? 216f : w - 32f, 48f, s, false);
+        } else {
+            String info = s == null ? "每核负载 --"
+                    : "平均负载 " + loadPercent(s) + " · " + s.coreCount + " 核";
+            drawText(c, info, 16f, 99f, 11f, COLOR_MUTE, tfMed, Paint.Align.LEFT);
         }
 
         if (showNet) {
             long rx = s == null ? -1 : s.netRxBps;
             long tx = s == null ? -1 : s.netTxBps;
-            drawText(c, "↓ " + Formatters.speedCompact(rx), w - 16f, 88f, 10.5f, COLOR_NET, tfMed, Paint.Align.RIGHT);
-            drawText(c, "↑ " + Formatters.speedCompact(tx), w - 16f, 103f, 10.5f, COLOR_DIM, tfMed, Paint.Align.RIGHT);
+            drawText(c, "↓ " + Formatters.speedCompact(rx), w - 16f, 90f, 13.5f, COLOR_NET, tfMed, Paint.Align.RIGHT);
+            drawText(c, "↑ " + Formatters.speedCompact(tx), w - 16f, 111f, 13.5f, COLOR_DIM, tfMed, Paint.Align.RIGHT);
         }
     }
 
     private void drawDashboard(Canvas c, float w, float h) {
         drawGlass(c, w, h, 22f);
         MetricSnapshot s = snapshot;
-
-        drawGlowDot(c, 20f, 19f, 3.1f, recording ? COLOR_DANGER : COLOR_CYAN);
-        drawSpacedText(c, "CARPERF", 29f, 22.4f, 9.5f, COLOR_TEXT, tfBold, 0.12f, Paint.Align.LEFT);
-        drawText(c, "· 车机性能", 91f, 22.4f, 9.5f, COLOR_DIM, tfMed, Paint.Align.LEFT);
-
-        String st = recording ? "REC" : "LIVE";
-        int stColor = recording ? COLOR_DANGER : COLOR_CYAN;
-        drawText(c, st, w - 16f, 22.4f, 9.5f, stColor, tfBold, Paint.Align.RIGHT);
-        float stW = measure(st, 9.5f, tfBold);
-        String netType = s == null || s.netType.isEmpty() ? "网络 --" : s.netType;
-        drawText(c, netType + " ·", w - 16f - stW - 8f, 22.4f, 9.5f, COLOR_DIM, tfMed, Paint.Align.RIGHT);
 
         float colW = (w - 32f) / 3f;
         String[] labels = {"CPU", "内存", "温度"};
@@ -323,7 +302,7 @@ public class OverlayView extends View {
             subs[1] = "--";
             subs[2] = "--";
         } else {
-            subs[0] = Formatters.freqShort(s.cpuFreqMhz) + " · " + s.coreCount + "核";
+            subs[0] = s.coreCount + " 核";
             subs[1] = "可用 " + Formatters.mbToGb(s.memAvailMb).replace(" ", "");
             subs[2] = temp < 0f ? "不可用" : (temp >= tempThreshold + 8f ? "过热" : (temp >= tempThreshold ? "偏高" : "正常"));
         }
@@ -331,30 +310,28 @@ public class OverlayView extends View {
 
         for (int i = 0; i < 3; i++) {
             float cx = 16f + colW * i + colW / 2f;
-            drawText(c, labels[i], cx, 46f, 9.5f, COLOR_DIM, tfMed, Paint.Align.CENTER);
-            drawHudRing(c, cx, 94f, 33f, 5.5f, values[i], 100f, units[i], subs[i], colors[i]);
+            drawText(c, labels[i], cx, 27f, 11f, COLOR_DIM, tfMed, Paint.Align.CENTER);
+            drawHudRing(c, cx, 85f, 39f, 6.5f, values[i], 100f, units[i], subs[i], colors[i]);
         }
 
-        float boxY = 146f;
-        float boxH = 62f;
-        float boxW = showNet ? 252f : w - 32f;
+        float boxY = 136f;
+        float boxH = 66f;
+        float boxW = showNet ? 254f : w - 32f;
         drawSoftBox(c, 16f, boxY, boxW, boxH, 14f);
         if (showCoreLoads) {
-            drawCoreLoads(c, 26f, boxY + 12f, boxW - 20f, boxH - 18f, s, true);
+            drawCoreLoads(c, 26f, boxY, boxW - 20f, boxH, s, true);
         } else {
             String info = s == null ? "每核负载 --"
                     : "平均负载 " + loadPercent(s) + " · " + s.coreCount + " 核";
-            drawText(c, info, 16f + boxW / 2f, boxY + boxH / 2f + 3.5f, 9.5f,
+            drawText(c, info, 16f + boxW / 2f, boxY + boxH / 2f + 8f, 11f,
                     COLOR_MUTE, tfMed, Paint.Align.CENTER);
         }
 
         if (showNet) {
             long rx = s == null ? -1 : s.netRxBps;
             long tx = s == null ? -1 : s.netTxBps;
-            drawText(c, "↓ " + Formatters.speedCompact(rx), w - 16f, 168f, 11.5f, COLOR_NET, tfMed, Paint.Align.RIGHT);
-            drawText(c, "↑ " + Formatters.speedCompact(tx), w - 16f, 186f, 11.5f, COLOR_DIM, tfMed, Paint.Align.RIGHT);
-            String freq = s == null ? "--" : Formatters.freqShort(s.cpuFreqMhz) + " · " + s.coreCount + "核";
-            drawText(c, freq, w - 16f, 203f, 9f, COLOR_MUTE, tfMed, Paint.Align.RIGHT);
+            drawText(c, "↓ " + Formatters.speedCompact(rx), w - 16f, 170f, 15f, COLOR_NET, tfBold, Paint.Align.RIGHT);
+            drawText(c, "↑ " + Formatters.speedCompact(tx), w - 16f, 195f, 15f, COLOR_DIM, tfBold, Paint.Align.RIGHT);
         }
     }
 
@@ -425,50 +402,73 @@ public class OverlayView extends View {
         }
 
         String num = value < 0f ? "--" : String.valueOf(Math.round(value));
-        float numSize = 19f;
-        float unitSize = 8.5f;
+        float numSize = 22f;
+        float unitSize = 9.5f;
         float nw = measure(num, numSize, tfBold);
         float uw = unit.isEmpty() ? 0f : measure(unit, unitSize, tfMed);
         float gap = unit.isEmpty() ? 0f : 0.8f;
         float total = nw + gap + uw;
         float startX = cx - total / 2f;
-        float hasSub = sub.isEmpty() ? 0f : 2.5f;
+        float hasSub = sub.isEmpty() ? 0f : 3f;
         float baseY = cy + numSize * 0.34f - hasSub;
         drawText(c, num, startX, baseY, numSize, COLOR_TEXT, tfBold, Paint.Align.LEFT);
         if (!unit.isEmpty()) {
             drawText(c, unit, startX + nw + gap, baseY - 0.4f, unitSize, COLOR_DIM, tfMed, Paint.Align.LEFT);
         }
         if (!sub.isEmpty()) {
-            drawText(c, sub, cx, baseY + 12.5f, 8f, COLOR_DIM, tfMed, Paint.Align.CENTER);
+            drawText(c, sub, cx, baseY + 15f, 9.5f, COLOR_DIM, tfMed, Paint.Align.CENTER);
         }
     }
 
-    /** 在指定区域按列显示每个 CPU 核心的实时频率；roomy=true 用于仪表盘，字号更大。 */
-    private void drawCoreFreqs(Canvas c, float x, float y, float w, float h, MetricSnapshot s, boolean roomy) {
-        if (s == null || s.coreFreqMhz == null || s.coreFreqMhz.length == 0) {
-            String fallback = s == null ? "核心频率 --"
-                    : "频率 " + Formatters.freqShort(s.cpuFreqMhz) + " · " + s.coreCount + " 核";
+    /** 在指定区域按列显示每个 CPU 核心的实时负载（百分比 + 迷你进度条）；roomy=true 用于仪表盘。 */
+    private void drawCoreLoads(Canvas c, float x, float y, float w, float h, MetricSnapshot s, boolean roomy) {
+        if (s == null || s.corePct == null || s.corePct.length == 0) {
+            String fallback = s == null ? "每核负载 --"
+                    : "平均负载 " + loadPercent(s) + " · " + s.coreCount + " 核";
             drawText(c, fallback, x + w / 2f, y + h / 2f + 3f,
-                    roomy ? 9.5f : 9f, COLOR_MUTE, tfMed, Paint.Align.CENTER);
+                    roomy ? 10f : 9.5f, COLOR_MUTE, tfMed, Paint.Align.CENTER);
             return;
         }
-        int n = s.coreFreqMhz.length;
+        int n = s.corePct.length;
         float colW = w / n;
-        float labelSize = roomy ? 7.8f : 7f;
-        float baseValueSize = roomy ? 11.5f : 9.2f;
-        float labelY = roomy ? y + 10f : y + 8f;
-        float valueY = roomy ? y + 32f : y + 24f;
+        float labelSize = roomy ? 9.5f : 9f;
+        float baseValueSize = roomy ? 15.5f : 14.5f;
+        float labelY = roomy ? y + 20f : y + 14f;
+        float valueY = roomy ? y + 42f : y + 35f;
+        float barTop = roomy ? y + 50f : y + 41f;
+        float barH = roomy ? 4f : 3.5f;
         for (int i = 0; i < n; i++) {
             float cx = x + colW * (i + 0.5f);
+            float pct = s.corePct[i];
+            float safePct = pct < 0f ? 0f : Math.min(100f, pct);
             drawText(c, "C" + i, cx, labelY, labelSize, COLOR_MUTE, tfMed, Paint.Align.CENTER);
-            int mhz = s.coreFreqMhz[i];
-            String value = mhz > 0 ? Formatters.freqShort(mhz) : "--";
-            float size = fitSize(value, baseValueSize, tfBold, colW - 1.5f);
-            float pct = (s.corePct != null && i < s.corePct.length) ? s.corePct[i] : -1f;
-            int color = mhz <= 0 ? COLOR_MUTE
-                    : (pct >= 85f ? COLOR_DANGER : (pct >= 60f ? COLOR_AMBER : COLOR_CYAN));
+            String value = pct < 0f ? "--" : Math.round(safePct) + "%";
+            float size = fitSize(value, baseValueSize, tfBold, colW - 2f);
+            int color = pct < 0f ? COLOR_MUTE
+                    : (safePct >= 85f ? COLOR_DANGER : (safePct >= 60f ? COLOR_AMBER : COLOR_CYAN));
             drawText(c, value, cx, valueY, size, color, tfBold, Paint.Align.CENTER);
+
+            float barW = Math.max(8f, colW - 10f);
+            float bx = cx - barW / 2f;
+            fillPaint.setStyle(Paint.Style.FILL);
+            fillPaint.setShader(null);
+            fillPaint.setColor(0x24FFFFFF);
+            rect.set(bx, barTop, bx + barW, barTop + barH);
+            c.drawRoundRect(rect, barH / 2f, barH / 2f, fillPaint);
+            if (pct > 0f) {
+                float fw = Math.max(barH, barW * safePct / 100f);
+                fillPaint.setColor(color);
+                rect.set(bx, barTop, bx + Math.min(barW, fw), barTop + barH);
+                c.drawRoundRect(rect, barH / 2f, barH / 2f, fillPaint);
+            }
         }
+    }
+
+    private static String loadPercent(MetricSnapshot s) {
+        if (s == null || s.cpuPct < 0f) {
+            return "--";
+        }
+        return Math.round(s.cpuPct) + "%";
     }
 
     private float fitSize(String text, float baseSize, Typeface tf, float maxWidth) {

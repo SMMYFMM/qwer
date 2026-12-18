@@ -133,7 +133,7 @@ public class OverlayController implements MetricsStore.Listener {
         lp.y = clamp(lp.y, 0, Math.max(0, screenSize.y - height));
 
         view.setStyle(style);
-        view.setShowCoreFreqs(prefs.overlayShowCoreFreqs());
+        view.setShowCoreLoads(prefs.overlayShowCoreLoads());
         view.setShowNet(prefs.overlayShowNet());
         view.setRecording(prefs.recording());
         view.setThresholds(prefs.tempThreshold(), prefs.memThreshold());

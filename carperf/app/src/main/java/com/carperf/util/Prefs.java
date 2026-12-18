@@ -123,12 +123,12 @@ public class Prefs {
         sp.edit().putBoolean("overlay_locked", v).apply();
     }
 
-    /** 沿用旧 key（overlay_spark）保持升级兼容；现在表示悬浮窗是否显示每核频率。 */
-    public boolean overlayShowCoreFreqs() {
+    /** 沿用旧 key（overlay_spark）保持升级兼容；现在表示悬浮窗是否显示每核负载。 */
+    public boolean overlayShowCoreLoads() {
         return sp.getBoolean("overlay_spark", true);
     }
 
-    public void setOverlayShowCoreFreqs(boolean v) {
+    public void setOverlayShowCoreLoads(boolean v) {
         sp.edit().putBoolean("overlay_spark", v).apply();
     }
 
