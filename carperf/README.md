@@ -2,8 +2,8 @@
 
 面向 **Android 9（API 28）横屏车机** 的性能监控与后台记录应用，针对 **1920×720 / 10.2 英寸** 屏幕做了专门布局与 DPI 自适应，视觉采用 2026 主流的深色玻璃拟态 + 高对比霓虹数据色风格。
 
-- 安装包：[/workspace/CarPerf-1.1.0.apk](../CarPerf-1.1.0.apk) 或 [dist/CarPerf-1.1.0.apk](dist/CarPerf-1.1.0.apk)（约 2.4 MB，release 构建 + R8 压缩资源裁剪，使用 debug 密钥签名，可直接侧载）
-- 包名：`com.carperf.monitor` · 版本：`1.1.0` · minSdk 28 · targetSdk 34 · compileSdk 35
+- 安装包：[/workspace/CarPerf-1.2.0.apk](../CarPerf-1.2.0.apk) 或 [dist/CarPerf-1.2.0.apk](dist/CarPerf-1.2.0.apk)（约 2.4 MB，release 构建 + R8 压缩资源裁剪，使用 debug 密钥签名，可直接侧载）
+- 包名：`com.carperf.monitor` · 版本：`1.2.0` · minSdk 28 · targetSdk 34 · compileSdk 35
 
 ---
 
@@ -37,7 +37,7 @@
   - 采集与记录：采样间隔 1/2/5 秒、开机自动记录、历史保留 1/3/7/30 天、界面缩放、清空历史。
   - 悬浮窗：开关、样式、实时预览、不透明度、缩放、趋势/网络开关、锁定穿透。
   - 告警阈值：温度 60–95°C、内存 70–95%。
-  - 权限与保活：悬浮窗、通知（Android 13+）、存储（Android 9）、电池优化白名单、应用详情入口，以及一键复制 ADB 授权命令。
+  - 权限与保活：悬浮窗、通知（Android 13+）、存储（Android 9）、电池优化白名单、应用详情入口；**本机一键授权（无线 ADB）** 无需电脑即可自动授予悬浮窗、应用占用与常驻权限，也可一键复制 ADB 命令。
   - 设备信息与诊断：CPU 型号、屏幕参数、GPU/温度传感器节点探测结果、数据库位置与体积、当前配置，可一键复制。
 
 ### 3. 后台记录
@@ -77,7 +77,7 @@
 
 ### 1. 安装
 ```bash
-adb install -r CarPerf-1.1.0.apk
+adb install -r CarPerf-1.2.0.apk
 # 或把 APK 拷到 U 盘，用车机文件管理器打开安装（需允许未知来源）
 ```
 
@@ -86,7 +86,17 @@ adb install -r CarPerf-1.1.0.apk
 2. Android 9 导出 CSV 到公共目录需要存储权限：首次点击「导出 CSV」时授权，或在设置页点「存储权限 → 去开启」。
 3. 建议开启电池优化白名单（设置 → 权限与保活）。
 
-### 3. ADB 快速授权（支持无线 ADB）
+### 3. 本机一键授权（无需电脑，v1.2.0+）
+车机已开启 **无线 ADB / ADB 网络调试**（默认端口 5555）时，直接打开 CarPerf → **设置 → 权限与保活 → ADB 快速授权 → 本机一键授权（无线 ADB）**：
+
+1. App 内置极简 ADB 客户端，会连接本机 `127.0.0.1:5555` 的 adbd，自动依次尝试 5555–5560 端口。
+2. 首次连接时车机会弹出系统对话框「允许 USB 调试吗？」，勾选 **始终允许** 并确定（生成的 RSA 密钥保存在应用私有目录，之后无需再次确认）。
+3. 授权成功后自动执行并授予：悬浮窗（`SYSTEM_ALERT_WINDOW`）、应用占用（`GET_USAGE_STATS` + `DUMP`）、存储（Android 9）、电池优化白名单。
+4. 完成后弹窗会逐项显示是否生效；`INTERNET` 权限仅用于连接本机 `127.0.0.1`，不访问外部网络。
+
+若车机没有弹授权框、无线 ADB 端口不是 5555，或 ROM 限制了本机回环连接，仍可用下方电脑 ADB 命令完成授权。
+
+### 4. 电脑 ADB 快速授权（备用，支持无线 ADB）
 先通过无线 ADB 连接车机（例如 `adb connect 192.168.x.x:5555`），再执行：
 ```bash
 adb shell appops set com.carperf.monitor SYSTEM_ALERT_WINDOW allow
@@ -100,7 +110,7 @@ adb shell am start -n com.carperf.monitor/.ui.MainActivity
 ```
 应用内 **设置 → 权限与保活 → ADB 快速授权** 也提供「复制命令」，可直接粘贴到手机/电脑终端。极少数车机 ROM 会限制第三方进程执行 `dumpsys`，此时应用占用会自动降级为只显示前台时长与流量；设置页诊断信息会显示两项权限的授权状态。
 
-### 4. 车机保活建议（厂商 ROM 差异较大）
+### 5. 车机保活建议（厂商 ROM 差异较大）
 - 在车机「设置 → 应用管理 → CarPerf」中允许 **自启动 / 后台运行 / 关联启动**。
 - 在车机最近任务中**锁定 CarPerf**（加锁图标），防止一键清理被杀。
 - 开启 **设置 → 开机自动记录**；若车机没有标准 `BOOT_COMPLETED` 广播，可让车机自带的「开机启动管理」把 CarPerf 加入白名单。
@@ -133,6 +143,8 @@ carperf/
 │   │   ├── BatteryParser.java       # 电池广播解析（纯函数）
 │   │   ├── Sampler.java             # 聚合快照、存储/负载
 │   │   ├── AppUsageCollector.java   # 应用占用：dumpsys CPU/内存 + UsageStats + TrafficStats
+│   │   ├── LocalAdbClient.java      # 极简 ADB 协议客户端（本机 127.0.0.1 握手 + 执行 shell）
+│   │   ├── LocalAdbAuthorizer.java  # 本机一键授权：RSA 密钥托管 + 授权脚本
 │   │   ├── MonitorService.java      # 前台服务、定时采样、落库、告警、通知
 │   │   └── BootReceiver.java        # 开机自启
 │   ├── data/
@@ -150,7 +162,7 @@ carperf/
 │   ├── model/                       # MetricSnapshot / SeriesPoint / RangeStats / SessionInfo / EventInfo / AppSample / AppUsageInfo
 │   └── util/                        # Prefs / Formatters / CsvExporter / SystemInfo / ProcFiles
 ├── app/src/main/res/                # 布局、矢量图标、玻璃/胶囊/分段控件 drawable、Material3 主题
-└── app/src/test/java/               # 18 个纯逻辑单元测试
+└── app/src/test/java/               # 20 个纯逻辑单元测试（含本地 ADB 协议模拟握手）
 ```
 
 ### 数据流
@@ -188,7 +200,7 @@ gradle assembleDebug testDebugUnitTest
 
 已在当前环境完成：
 - `assembleDebug` / `assembleRelease` 构建成功，APK 已生成（release 精简版约 2.4 MB，组件类名、签名与权限经 `aapt2 dump badging`、`apksigner verify`、`dexdump` 核对）。
-- `testDebugUnitTest` 18 项全部通过（CPU 解析/占用、meminfo、温度归一化、GPU 归一化、电池解析、loadavg、格式化、CSV 转义、应用占用 dumpsys 解析）。
+- `testDebugUnitTest` 20 项全部通过（CPU 解析/占用、meminfo、温度归一化、GPU 归一化、电池解析、loadavg、格式化、CSV 转义、应用占用 dumpsys 解析、本地 ADB 握手/签名/公钥结构模拟测试）。
 - `lintDebug` 通过（无 error，仅中文硬编码、小字号、未使用资源等 warning）。
 
 > 当前环境无 Android 模拟器/车机，**尚未做真机运行验证**。装机后请优先确认：悬浮窗权限是否可授予、设置页诊断里的温度/GPU 节点是否可读、开机自启是否被车机 ROM 拦截。
@@ -199,6 +211,7 @@ gradle assembleDebug testDebugUnitTest
 - **系统级 FPS**：Android 9 第三方应用无法获取，故未伪造数据。
 - **应用占用**：CPU / 内存依赖 `dumpsys`，需 ADB 授予 `android.permission.DUMP`；前台时长需 `appops GET_USAGE_STATS`。若车机 ROM 禁止第三方执行 `dumpsys` 或权限被回收，会自动降级为仅显示前台时长/流量，不崩溃、不影响整机采样。
 - **应用占用历史数据**：仅在新版本录制时写入（每 5 秒一次）；升级前录制的旧会话没有应用明细，但整机统计仍保留。
+- **本机一键授权**：依赖车机已开启无线 ADB 且 adbd 监听默认端口 5555–5560；部分 ROM 通过非默认端口或禁用本机回环连接时无法使用，需用电脑执行 ADB 命令。
 - **GPU 负载**：仅在内核开放 KGSL/devfreq 节点时可用，否则显示 `N/A`。
 - **温度**：不同厂商 thermal zone 命名与数量差异大；当前取 CPU/SoC 类节点最高值，诊断页可看到全部节点。
 - **车机无电池**：电量/电压/电池温度显示 `--`，不影响其余指标。

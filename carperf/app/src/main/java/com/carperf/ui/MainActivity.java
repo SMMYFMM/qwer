@@ -23,12 +23,16 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
 import com.carperf.R;
 import com.carperf.data.MetricsStore;
 import com.carperf.model.MetricSnapshot;
+import com.carperf.monitor.AppUsageCollector;
+import com.carperf.monitor.LocalAdbAuthorizer;
+import com.carperf.monitor.LocalAdbClient;
 import com.carperf.monitor.MonitorService;
 import com.carperf.util.CsvExporter;
 import com.carperf.util.Formatters;
@@ -220,6 +224,11 @@ public class MainActivity extends AppCompatActivity implements MetricsStore.List
             public void onUiScaleChanged() {
                 toast("界面缩放已保存，正在重建界面…");
                 recreate();
+            }
+
+            @Override
+            public void onLocalAdbAuthRequested() {
+                startLocalAdbAuth();
             }
 
             @Override
@@ -429,6 +438,98 @@ public class MainActivity extends AppCompatActivity implements MetricsStore.List
         } catch (Exception e) {
             toast("无法打开应用详情");
         }
+    }
+
+    private void startLocalAdbAuth() {
+        final java.util.concurrent.atomic.AtomicBoolean cancelled =
+                new java.util.concurrent.atomic.AtomicBoolean(false);
+        final AlertDialog[] dialogRef = new AlertDialog[1];
+        dialogRef[0] = new MaterialAlertDialogBuilder(this)
+                .setTitle("本机 ADB 一键授权")
+                .setMessage("正在连接本机无线 ADB（127.0.0.1:5555）…\n\n若车机弹出「允许 USB 调试吗？」，请勾选「始终允许」并点击确定。")
+                .setNegativeButton("取消", (d, w) -> cancelled.set(true))
+                .show();
+        final Context appCtx = getApplicationContext();
+        Thread worker = new Thread(() -> {
+            LocalAdbClient.Result result = LocalAdbAuthorizer.authorizeAll(appCtx,
+                    () -> runOnUiThread(() -> {
+                        if (dialogRef[0] != null && dialogRef[0].isShowing()) {
+                            dialogRef[0].setMessage("已向车机请求 ADB 授权。\n\n请在系统弹窗中勾选「始终允许」并点击确定，完成后会自动授予全部权限。");
+                        }
+                    }),
+                    cancelled::get);
+            runOnUiThread(() -> onLocalAdbAuthFinished(result));
+        }, "carperf-local-adb");
+        worker.setDaemon(true);
+        worker.start();
+    }
+
+    private void onLocalAdbAuthFinished(LocalAdbClient.Result result) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        if ("CANCELLED".equals(result.errorCode)) {
+            toast("已取消本机授权");
+            return;
+        }
+        if (!result.ok) {
+            String msg;
+            if ("CONNECT_FAILED".equals(result.errorCode)) {
+                msg = result.errorMessage + "\n\n请确认：\n1. 车机开发者选项已开启 USB 调试，并开启“无线 ADB / ADB 网络调试”（默认端口 5555）；\n2. 车机已连接 Wi-Fi 或热点并可正常使用。";
+            } else if ("AUTH_TIMEOUT".equals(result.errorCode) || "AUTH_FAILED".equals(result.errorCode)) {
+                msg = result.errorMessage + "\n\n若没有看到系统授权弹窗，请解锁车机屏幕后重试；也可以复制设置页的 ADB 命令在电脑上执行。";
+            } else {
+                msg = "授权失败：" + result.errorMessage;
+            }
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("本机授权未完成")
+                    .setMessage(msg)
+                    .setPositiveButton("好的", null)
+                    .show();
+            return;
+        }
+        boolean overlay = Settings.canDrawOverlays(this);
+        boolean usage = AppUsageCollector.hasUsageAccess(this);
+        boolean dump = AppUsageCollector.hasDumpPermission(this);
+        if (overlay) {
+            prefs.setOverlayEnabled(true);
+            MonitorService.start(this);
+            MonitorService.reconfig(this);
+        }
+        refreshTopBar();
+        if (settings != null) {
+            settings.refreshAll();
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("本机 ADB 命令已执行。\n\n");
+        sb.append("悬浮窗权限：").append(overlay ? "已授权" : "未授权").append('\n');
+        sb.append("应用占用（前台/流量）：").append(usage ? "已授权" : "未授权").append('\n');
+        sb.append("应用占用（CPU/内存）：").append(dump ? "已授权" : "未授权").append('\n');
+        if (result.output != null && !result.output.trim().isEmpty()) {
+            sb.append("\n命令输出：\n").append(shortText(result.output.trim()));
+        }
+        boolean allOk = overlay && usage && dump;
+        if (allOk) {
+            sb.append("\n\n全部授权完成，重新开始录制即可看到应用占用排行。");
+        } else {
+            sb.append("\n\n部分权限未生效：可重启 CarPerf 后再次查看，或复制设置页的 ADB 命令在电脑上执行。");
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(allOk ? "本机授权完成" : "本机授权部分完成")
+                .setMessage(sb.toString())
+                .setPositiveButton("好的", null)
+                .show();
+    }
+
+    private static String shortText(String text) {
+        if (text == null) {
+            return "";
+        }
+        String t = text.trim();
+        if (t.length() > 500) {
+            t = t.substring(0, 500) + "…";
+        }
+        return t;
     }
 
     private void confirmClearData() {

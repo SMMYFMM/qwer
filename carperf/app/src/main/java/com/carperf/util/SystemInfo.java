@@ -55,7 +55,7 @@ public final class SystemInfo {
         try {
             return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
         } catch (PackageManager.NameNotFoundException e) {
-            return "1.1.0";
+            return "1.2.0";
         }
     }
 

@@ -46,6 +46,8 @@ public class SettingsPanel {
 
         void onUiScaleChanged();
 
+        void onLocalAdbAuthRequested();
+
         void onToast(String message);
     }
 
@@ -81,6 +83,7 @@ public class SettingsPanel {
     private final TextView btnClear;
     private final TextView tvAdb;
     private final TextView tvDiagnostics;
+    private final TextView btnLocalAdb;
     private final TextView btnCopyAdb;
     private final TextView btnCopyDiag;
     private final TextView btnPermOverlay;
@@ -130,6 +133,7 @@ public class SettingsPanel {
         btnClear = root.findViewById(R.id.btn_clear);
         tvAdb = root.findViewById(R.id.tv_adb_commands);
         tvDiagnostics = root.findViewById(R.id.tv_diagnostics);
+        btnLocalAdb = root.findViewById(R.id.btn_local_adb);
         btnCopyAdb = root.findViewById(R.id.btn_copy_adb);
         btnCopyDiag = root.findViewById(R.id.btn_copy_diag);
         btnPermOverlay = root.findViewById(R.id.btn_perm_overlay);
@@ -330,6 +334,7 @@ public class SettingsPanel {
         btnPermStorage.setOnClickListener(v -> host.requestStoragePermission());
         btnPermBattery.setOnClickListener(v -> host.requestBatteryOptimization());
         btnPermAutostart.setOnClickListener(v -> host.openAppDetails());
+        btnLocalAdb.setOnClickListener(v -> host.onLocalAdbAuthRequested());
         btnCopyAdb.setOnClickListener(v -> copyText(adbCommands, "ADB 命令已复制"));
         btnCopyDiag.setOnClickListener(v -> copyText(diagnosticText, "诊断信息已复制"));
     }

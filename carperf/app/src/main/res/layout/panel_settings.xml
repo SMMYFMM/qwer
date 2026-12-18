@@ -951,7 +951,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
-                    android:text="ADB 快速授权（可选 · 含应用占用）"
+                    android:text="ADB 快速授权（含应用占用 / 本机一键授权）"
                     android:textColor="@color/text_mute"
                     android:textSize="10sp" />
 
@@ -959,7 +959,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="无线 ADB 连接车机后执行：GET_USAGE_STATS 解锁各应用前台时长/流量，DUMP 解锁各应用 CPU/内存（部分车机 ROM 可能限制 dumpsys，届时自动降级）"
+                    android:text="车机已开无线 ADB 时，直接点下方「本机一键授权」，无需电脑：首次车机会弹出“允许 USB 调试”，勾选“始终允许”即可一次性授予悬浮窗、应用占用（CPU/内存/前台时长/流量）与常驻权限。也可复制命令到电脑执行。"
                     android:lineSpacingExtra="2dp"
                     android:textColor="@color/text_mute"
                     android:textSize="9.5sp" />
@@ -974,6 +974,20 @@
                     android:textColor="@color/text_dim"
                     android:textSize="10sp"
                     android:textIsSelectable="true" />
+
+                <TextView
+                    android:id="@+id/btn_local_adb"
+                    style="@style/PillButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:text="本机一键授权（无线 ADB）"
+                    android:textColor="@color/cyan_dark"
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/btn_copy_adb"
