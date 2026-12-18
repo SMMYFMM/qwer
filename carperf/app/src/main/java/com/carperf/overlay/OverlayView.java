@@ -61,7 +61,7 @@ public class OverlayView extends View {
     private int mode = Prefs.STYLE_CAPSULE;
     private MetricSnapshot snapshot;
     private boolean recording = false;
-    private boolean showCoreFreqs = true;
+    private boolean showCoreLoads = true;
     private boolean showNet = true;
     private float tempThreshold = 80f;
     private float memThreshold = 90f;
@@ -119,8 +119,8 @@ public class OverlayView extends View {
         invalidate();
     }
 
-    public void setShowCoreFreqs(boolean show) {
-        this.showCoreFreqs = show;
+    public void setShowCoreLoads(boolean show) {
+        this.showCoreLoads = show;
         invalidate();
     }
 
@@ -276,10 +276,10 @@ public class OverlayView extends View {
             drawText(c, values[i], x, 65f, 23f, colors[i], tfBold, Paint.Align.LEFT);
         }
 
-        if (showCoreFreqs) {
-            drawCoreFreqs(c, 16f, 76f, showNet ? 224f : w - 32f, 27f, s, false);
+        if (showCoreLoads) {
+            drawCoreLoads(c, 16f, 76f, showNet ? 224f : w - 32f, 27f, s, false);
         } else if (s != null) {
-            String info = "频率 " + Formatters.freqShort(s.cpuFreqMhz) + " · " + s.coreCount + " 核";
+            String info = "平均负载 " + loadPercent(s) + " · " + s.coreCount + " 核";
             drawText(c, info, 16f, 96f, 9.5f, COLOR_MUTE, tfMed, Paint.Align.LEFT);
         }
 
@@ -339,11 +339,11 @@ public class OverlayView extends View {
         float boxH = 62f;
         float boxW = showNet ? 252f : w - 32f;
         drawSoftBox(c, 16f, boxY, boxW, boxH, 14f);
-        if (showCoreFreqs) {
-            drawCoreFreqs(c, 26f, boxY + 12f, boxW - 20f, boxH - 18f, s, true);
+        if (showCoreLoads) {
+            drawCoreLoads(c, 26f, boxY + 12f, boxW - 20f, boxH - 18f, s, true);
         } else {
-            String info = s == null ? "核心频率 --"
-                    : "平均频率 " + Formatters.freqShort(s.cpuFreqMhz) + " · " + s.coreCount + " 核";
+            String info = s == null ? "每核负载 --"
+                    : "平均负载 " + loadPercent(s) + " · " + s.coreCount + " 核";
             drawText(c, info, 16f + boxW / 2f, boxY + boxH / 2f + 3.5f, 9.5f,
                     COLOR_MUTE, tfMed, Paint.Align.CENTER);
         }
