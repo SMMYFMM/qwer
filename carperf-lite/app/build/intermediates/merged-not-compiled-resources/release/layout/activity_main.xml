@@ -262,7 +262,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="2dp"
-                    android:text="长条 / 胶囊 / 仪表盘均完整显示 CPU、内存、温度、6 核负载与上下行网速；长条样式分两行排布。"
+                    android:text="长条 / 胶囊 / 仪表盘均完整显示 CPU、内存、温度、6 核负载与上下行网速；长条分两行排布。开启后车机重启会自动恢复悬浮窗（需系统允许自启动）。"
                     android:textColor="@color/text_mute"
                     android:textSize="10sp" />
             </LinearLayout>
