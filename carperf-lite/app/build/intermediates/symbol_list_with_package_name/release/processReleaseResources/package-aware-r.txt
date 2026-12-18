@@ -3425,6 +3425,7 @@ id style_capsule
 id style_dashboard
 id submenuarrow
 id submit_area
+id sw_autostart
 id sw_lock
 id sw_overlay
 id tabMode

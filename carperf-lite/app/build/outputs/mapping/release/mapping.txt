@@ -3,8 +3,8 @@
 # min_api: 28
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: ed87397
-# pg_map_hash: SHA-256 ed87397e1205b401ab27329334ff3cf66ba4f4ba758043f31cb2f647a7af5497
+# pg_map_id: fbafbeb
+# pg_map_hash: SHA-256 fbafbebcfbda8c3cf29647162a70e2f0e551bd9feec8543dd01c08cf120d512d
 android.support.v4.app.RemoteActionCompatParcelizer -> android.support.v4.app.RemoteActionCompatParcelizer:
 # {"id":"sourceFile","fileName":"RemoteActionCompatParcelizer.java"}
     0:3:void <init>():8:8 -> <init>
@@ -72901,20 +72901,41 @@ androidx.viewpager2.adapter.FragmentStateAdapter$FragmentMaxLifecycleEnforcer$3 
 # {"id":"sourceFile","fileName":"FragmentStateAdapter.java"}
     1:1:void onStateChanged(androidx.lifecycle.LifecycleOwner,androidx.lifecycle.Lifecycle$Event):657:657 -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroidx/lifecycle/r;Landroidx/lifecycle/l;)V"}
+com.carperf.lite.BootReceiver -> com.carperf.lite.BootReceiver:
+# {"id":"sourceFile","fileName":"BootReceiver.java"}
+    0:3:void <init>():14:14 -> <init>
+    4:10:void onReceive(android.content.Context,android.content.Intent):18:18 -> onReceive
+    11:14:void onReceive(android.content.Context,android.content.Intent):21:21 -> onReceive
+    15:24:void onReceive(android.content.Context,android.content.Intent):22:22 -> onReceive
+    25:31:void onReceive(android.content.Context,android.content.Intent):23:23 -> onReceive
+    32:35:void onReceive(android.content.Context,android.content.Intent):26:26 -> onReceive
+    36:39:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> onReceive
+    36:39:void onReceive(android.content.Context,android.content.Intent):27 -> onReceive
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    40:48:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> onReceive
+    40:48:void onReceive(android.content.Context,android.content.Intent):27 -> onReceive
+    49:60:boolean com.carperf.util.Prefs.autoStartOnBoot():127:127 -> onReceive
+    49:60:void onReceive(android.content.Context,android.content.Intent):27 -> onReceive
+    61:67:void onReceive(android.content.Context,android.content.Intent):28:28 -> onReceive
+    68:76:void onReceive(android.content.Context,android.content.Intent):31:31 -> onReceive
+    77:80:void onReceive(android.content.Context,android.content.Intent):32:32 -> onReceive
+    81:84:void androidx.core.content.ContextCompat.startForegroundService(android.content.Context,android.content.Intent):700:700 -> onReceive
+    81:84:void onReceive(android.content.Context,android.content.Intent):35 -> onReceive
 com.carperf.lite.MainActivity -> com.carperf.lite.MainActivity:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     android.widget.CompoundButton swLock -> A
-    android.widget.TextView tvStatus -> B
-    android.widget.TextView tvScale -> C
-    android.widget.TextView tvAlpha -> D
-    android.widget.TextView styleBar -> E
-    android.widget.TextView styleCapsule -> F
-    android.widget.TextView styleDashboard -> G
-    com.google.android.material.slider.Slider sliderScale -> H
-    com.google.android.material.slider.Slider sliderAlpha -> I
-    boolean loading -> J
-    boolean pendingEnable -> K
-    int $r8$clinit -> L
+    android.widget.CompoundButton swAutostart -> B
+    android.widget.TextView tvStatus -> C
+    android.widget.TextView tvScale -> D
+    android.widget.TextView tvAlpha -> E
+    android.widget.TextView styleBar -> F
+    android.widget.TextView styleCapsule -> G
+    android.widget.TextView styleDashboard -> H
+    com.google.android.material.slider.Slider sliderScale -> I
+    com.google.android.material.slider.Slider sliderAlpha -> J
+    boolean loading -> K
+    boolean pendingEnable -> L
+    int $r8$clinit -> M
       # {"id":"com.android.tools.r8.synthesized"}
     com.carperf.util.Prefs prefs -> x
       # {"id":"com.android.tools.r8.residualsignature","signature":"Ll0/a;"}
@@ -72934,295 +72955,308 @@ com.carperf.lite.MainActivity -> com.carperf.lite.MainActivity:
     19:27:void androidx.appcompat.app.AppCompatActivity.initDelegate():128:128 -> <init>
     19:27:void androidx.appcompat.app.AppCompatActivity.<init>():97 -> <init>
     19:27:void <init>():25 -> <init>
-    28:29:void <init>():41:41 -> <init>
-    30:32:void <init>():42:42 -> <init>
-    0:1:void attachBaseContext(android.content.Context):46:46 -> attachBaseContext
-    2:4:void attachBaseContext(android.content.Context):48:48 -> attachBaseContext
-    5:8:void attachBaseContext(android.content.Context):49:49 -> attachBaseContext
-    9:16:void attachBaseContext(android.content.Context):51:51 -> attachBaseContext
-    17:21:void attachBaseContext(android.content.Context):52:52 -> attachBaseContext
-    22:56:void attachBaseContext(android.content.Context):54:54 -> attachBaseContext
-    57:69:void attachBaseContext(android.content.Context):58:58 -> attachBaseContext
-    70:88:void attachBaseContext(android.content.Context):59:59 -> attachBaseContext
-    89:92:void attachBaseContext(android.content.Context):60:60 -> attachBaseContext
-    93:96:void attachBaseContext(android.content.Context):64:64 -> attachBaseContext
-    3:5:void onCreate(android.os.Bundle):69:69 -> onCreate
-    6:14:void onCreate(android.os.Bundle):70:70 -> onCreate
-    15:20:void onCreate(android.os.Bundle):71:71 -> onCreate
-    21:31:void bindViews():80:80 -> onCreate
-    21:31:void onCreate(android.os.Bundle):72 -> onCreate
-    32:42:void bindViews():81:81 -> onCreate
-    32:42:void onCreate(android.os.Bundle):72 -> onCreate
-    43:53:void bindViews():82:82 -> onCreate
-    43:53:void onCreate(android.os.Bundle):72 -> onCreate
-    54:64:void bindViews():83:83 -> onCreate
-    54:64:void onCreate(android.os.Bundle):72 -> onCreate
-    65:75:void bindViews():84:84 -> onCreate
-    65:75:void onCreate(android.os.Bundle):72 -> onCreate
-    76:86:void bindViews():85:85 -> onCreate
-    76:86:void onCreate(android.os.Bundle):72 -> onCreate
-    87:97:void bindViews():86:86 -> onCreate
-    87:97:void onCreate(android.os.Bundle):72 -> onCreate
-    98:108:void bindViews():87:87 -> onCreate
-    98:108:void onCreate(android.os.Bundle):72 -> onCreate
-    109:119:void bindViews():88:88 -> onCreate
-    109:119:void onCreate(android.os.Bundle):72 -> onCreate
-    120:130:void bindViews():89:89 -> onCreate
-    120:130:void onCreate(android.os.Bundle):72 -> onCreate
-    131:138:void bindViews():90:90 -> onCreate
-    131:138:void onCreate(android.os.Bundle):72 -> onCreate
-    139:143:void setupPreview():94:94 -> onCreate
-    139:143:void onCreate(android.os.Bundle):73 -> onCreate
-    144:148:void setupPreview():95:95 -> onCreate
-    144:148:void onCreate(android.os.Bundle):73 -> onCreate
-    149:152:void setupPreview():96:96 -> onCreate
-    149:152:void onCreate(android.os.Bundle):73 -> onCreate
-    153:156:void setupPreview():97:97 -> onCreate
-    153:156:void onCreate(android.os.Bundle):73 -> onCreate
-    157:160:void setupPreview():98:98 -> onCreate
-    157:160:void onCreate(android.os.Bundle):73 -> onCreate
-    161:162:void setupPreview():99:99 -> onCreate
-    161:162:void onCreate(android.os.Bundle):73 -> onCreate
-    163:164:void setupPreview():100:100 -> onCreate
-    163:164:void onCreate(android.os.Bundle):73 -> onCreate
-    165:174:void setupPreview():101:101 -> onCreate
-    165:174:void onCreate(android.os.Bundle):73 -> onCreate
-    175:179:void setupPreview():103:103 -> onCreate
-    175:179:void onCreate(android.os.Bundle):73 -> onCreate
-    180:181:void setupPreview():104:104 -> onCreate
-    180:181:void onCreate(android.os.Bundle):73 -> onCreate
-    182:186:void setupPreview():106:106 -> onCreate
-    182:186:void onCreate(android.os.Bundle):73 -> onCreate
-    187:191:void setupPreview():107:107 -> onCreate
-    187:191:void onCreate(android.os.Bundle):73 -> onCreate
-    192:196:void setupPreview():108:108 -> onCreate
-    192:196:void onCreate(android.os.Bundle):73 -> onCreate
-    197:202:void setupPreview():109:109 -> onCreate
-    197:202:void onCreate(android.os.Bundle):73 -> onCreate
-    203:206:float com.carperf.util.Prefs.tempThreshold():157:157 -> onCreate
-    203:206:void setupPreview():109 -> onCreate
-    203:206:void onCreate(android.os.Bundle):73 -> onCreate
+    28:29:void <init>():42:42 -> <init>
+    30:32:void <init>():43:43 -> <init>
+    0:1:void attachBaseContext(android.content.Context):47:47 -> attachBaseContext
+    2:4:void attachBaseContext(android.content.Context):49:49 -> attachBaseContext
+    5:8:void attachBaseContext(android.content.Context):50:50 -> attachBaseContext
+    9:16:void attachBaseContext(android.content.Context):52:52 -> attachBaseContext
+    17:21:void attachBaseContext(android.content.Context):53:53 -> attachBaseContext
+    22:56:void attachBaseContext(android.content.Context):55:55 -> attachBaseContext
+    57:69:void attachBaseContext(android.content.Context):59:59 -> attachBaseContext
+    70:88:void attachBaseContext(android.content.Context):60:60 -> attachBaseContext
+    89:92:void attachBaseContext(android.content.Context):61:61 -> attachBaseContext
+    93:96:void attachBaseContext(android.content.Context):65:65 -> attachBaseContext
+    3:5:void onCreate(android.os.Bundle):70:70 -> onCreate
+    6:14:void onCreate(android.os.Bundle):71:71 -> onCreate
+    15:20:void onCreate(android.os.Bundle):72:72 -> onCreate
+    21:31:void bindViews():81:81 -> onCreate
+    21:31:void onCreate(android.os.Bundle):73 -> onCreate
+    32:42:void bindViews():82:82 -> onCreate
+    32:42:void onCreate(android.os.Bundle):73 -> onCreate
+    43:53:void bindViews():83:83 -> onCreate
+    43:53:void onCreate(android.os.Bundle):73 -> onCreate
+    54:64:void bindViews():84:84 -> onCreate
+    54:64:void onCreate(android.os.Bundle):73 -> onCreate
+    65:75:void bindViews():85:85 -> onCreate
+    65:75:void onCreate(android.os.Bundle):73 -> onCreate
+    76:86:void bindViews():86:86 -> onCreate
+    76:86:void onCreate(android.os.Bundle):73 -> onCreate
+    87:97:void bindViews():87:87 -> onCreate
+    87:97:void onCreate(android.os.Bundle):73 -> onCreate
+    98:108:void bindViews():88:88 -> onCreate
+    98:108:void onCreate(android.os.Bundle):73 -> onCreate
+    109:119:void bindViews():89:89 -> onCreate
+    109:119:void onCreate(android.os.Bundle):73 -> onCreate
+    120:130:void bindViews():90:90 -> onCreate
+    120:130:void onCreate(android.os.Bundle):73 -> onCreate
+    131:141:void bindViews():91:91 -> onCreate
+    131:141:void onCreate(android.os.Bundle):73 -> onCreate
+    142:149:void bindViews():92:92 -> onCreate
+    142:149:void onCreate(android.os.Bundle):73 -> onCreate
+    150:154:void setupPreview():96:96 -> onCreate
+    150:154:void onCreate(android.os.Bundle):74 -> onCreate
+    155:159:void setupPreview():97:97 -> onCreate
+    155:159:void onCreate(android.os.Bundle):74 -> onCreate
+    160:163:void setupPreview():98:98 -> onCreate
+    160:163:void onCreate(android.os.Bundle):74 -> onCreate
+    164:167:void setupPreview():99:99 -> onCreate
+    164:167:void onCreate(android.os.Bundle):74 -> onCreate
+    168:171:void setupPreview():100:100 -> onCreate
+    168:171:void onCreate(android.os.Bundle):74 -> onCreate
+    172:173:void setupPreview():101:101 -> onCreate
+    172:173:void onCreate(android.os.Bundle):74 -> onCreate
+    174:175:void setupPreview():102:102 -> onCreate
+    174:175:void onCreate(android.os.Bundle):74 -> onCreate
+    176:185:void setupPreview():103:103 -> onCreate
+    176:185:void onCreate(android.os.Bundle):74 -> onCreate
+    186:190:void setupPreview():105:105 -> onCreate
+    186:190:void onCreate(android.os.Bundle):74 -> onCreate
+    191:192:void setupPreview():106:106 -> onCreate
+    191:192:void onCreate(android.os.Bundle):74 -> onCreate
+    193:197:void setupPreview():108:108 -> onCreate
+    193:197:void onCreate(android.os.Bundle):74 -> onCreate
+    198:202:void setupPreview():109:109 -> onCreate
+    198:202:void onCreate(android.os.Bundle):74 -> onCreate
+    203:207:void setupPreview():110:110 -> onCreate
+    203:207:void onCreate(android.os.Bundle):74 -> onCreate
+    208:213:void setupPreview():111:111 -> onCreate
+    208:213:void onCreate(android.os.Bundle):74 -> onCreate
+    214:217:float com.carperf.util.Prefs.tempThreshold():165:165 -> onCreate
+    214:217:void setupPreview():111 -> onCreate
+    214:217:void onCreate(android.os.Bundle):74 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    207:212:float com.carperf.util.Prefs.tempThreshold():157:157 -> onCreate
-    207:212:void setupPreview():109 -> onCreate
-    207:212:void onCreate(android.os.Bundle):73 -> onCreate
-    213:216:void setupPreview():109:109 -> onCreate
-    213:216:void onCreate(android.os.Bundle):73 -> onCreate
-    217:220:float com.carperf.util.Prefs.memThreshold():165:165 -> onCreate
-    217:220:void setupPreview():109 -> onCreate
-    217:220:void onCreate(android.os.Bundle):73 -> onCreate
+    218:223:float com.carperf.util.Prefs.tempThreshold():165:165 -> onCreate
+    218:223:void setupPreview():111 -> onCreate
+    218:223:void onCreate(android.os.Bundle):74 -> onCreate
+    224:227:void setupPreview():111:111 -> onCreate
+    224:227:void onCreate(android.os.Bundle):74 -> onCreate
+    228:231:float com.carperf.util.Prefs.memThreshold():173:173 -> onCreate
+    228:231:void setupPreview():111 -> onCreate
+    228:231:void onCreate(android.os.Bundle):74 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    221:226:float com.carperf.util.Prefs.memThreshold():165:165 -> onCreate
-    221:226:void setupPreview():109 -> onCreate
-    221:226:void onCreate(android.os.Bundle):73 -> onCreate
-    227:228:void com.carperf.overlay.OverlayView.setThresholds(float,float):143:143 -> onCreate
-    227:228:void setupPreview():109 -> onCreate
-    227:228:void onCreate(android.os.Bundle):73 -> onCreate
+    232:237:float com.carperf.util.Prefs.memThreshold():173:173 -> onCreate
+    232:237:void setupPreview():111 -> onCreate
+    232:237:void onCreate(android.os.Bundle):74 -> onCreate
+    238:239:void com.carperf.overlay.OverlayView.setThresholds(float,float):143:143 -> onCreate
+    238:239:void setupPreview():111 -> onCreate
+    238:239:void onCreate(android.os.Bundle):74 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    229:230:void com.carperf.overlay.OverlayView.setThresholds(float,float):144:144 -> onCreate
-    229:230:void setupPreview():109 -> onCreate
-    229:230:void onCreate(android.os.Bundle):73 -> onCreate
-    231:233:void com.carperf.overlay.OverlayView.setThresholds(float,float):145:145 -> onCreate
-    231:233:void setupPreview():109 -> onCreate
-    231:233:void onCreate(android.os.Bundle):73 -> onCreate
-    234:235:void setupPreview():110:110 -> onCreate
-    234:235:void onCreate(android.os.Bundle):73 -> onCreate
-    236:237:void com.carperf.overlay.OverlayView.setData(com.carperf.model.MetricSnapshot,java.util.List):149:149 -> onCreate
-    236:237:void setupPreview():110 -> onCreate
-    236:237:void onCreate(android.os.Bundle):73 -> onCreate
+    240:241:void com.carperf.overlay.OverlayView.setThresholds(float,float):144:144 -> onCreate
+    240:241:void setupPreview():111 -> onCreate
+    240:241:void onCreate(android.os.Bundle):74 -> onCreate
+    242:244:void com.carperf.overlay.OverlayView.setThresholds(float,float):145:145 -> onCreate
+    242:244:void setupPreview():111 -> onCreate
+    242:244:void onCreate(android.os.Bundle):74 -> onCreate
+    245:246:void setupPreview():112:112 -> onCreate
+    245:246:void onCreate(android.os.Bundle):74 -> onCreate
+    247:248:void com.carperf.overlay.OverlayView.setData(com.carperf.model.MetricSnapshot,java.util.List):149:149 -> onCreate
+    247:248:void setupPreview():112 -> onCreate
+    247:248:void onCreate(android.os.Bundle):74 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    238:240:void com.carperf.overlay.OverlayView.setData(com.carperf.model.MetricSnapshot,java.util.List):150:150 -> onCreate
-    238:240:void setupPreview():110 -> onCreate
-    238:240:void onCreate(android.os.Bundle):73 -> onCreate
-    241:250:void setupListeners():114:114 -> onCreate
-    241:250:void onCreate(android.os.Bundle):74 -> onCreate
-    251:260:void setupListeners():133:133 -> onCreate
-    251:260:void onCreate(android.os.Bundle):74 -> onCreate
-    261:271:void setupListeners():141:141 -> onCreate
-    261:271:void onCreate(android.os.Bundle):74 -> onCreate
-    272:282:void setupListeners():142:142 -> onCreate
-    272:282:void onCreate(android.os.Bundle):74 -> onCreate
-    283:293:void setupListeners():143:143 -> onCreate
-    283:293:void onCreate(android.os.Bundle):74 -> onCreate
-    294:300:void setupListeners():145:145 -> onCreate
-    294:300:void onCreate(android.os.Bundle):74 -> onCreate
-    301:302:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
-    301:302:void setupListeners():145 -> onCreate
-    301:302:void onCreate(android.os.Bundle):74 -> onCreate
+    249:251:void com.carperf.overlay.OverlayView.setData(com.carperf.model.MetricSnapshot,java.util.List):150:150 -> onCreate
+    249:251:void setupPreview():112 -> onCreate
+    249:251:void onCreate(android.os.Bundle):74 -> onCreate
+    252:261:void setupListeners():116:116 -> onCreate
+    252:261:void onCreate(android.os.Bundle):75 -> onCreate
+    262:271:void setupListeners():135:135 -> onCreate
+    262:271:void onCreate(android.os.Bundle):75 -> onCreate
+    272:282:void setupListeners():143:143 -> onCreate
+    272:282:void onCreate(android.os.Bundle):75 -> onCreate
+    283:293:void setupListeners():154:154 -> onCreate
+    283:293:void onCreate(android.os.Bundle):75 -> onCreate
+    294:304:void setupListeners():155:155 -> onCreate
+    294:304:void onCreate(android.os.Bundle):75 -> onCreate
+    305:315:void setupListeners():156:156 -> onCreate
+    305:315:void onCreate(android.os.Bundle):75 -> onCreate
+    316:322:void setupListeners():158:158 -> onCreate
+    316:322:void onCreate(android.os.Bundle):75 -> onCreate
+    323:324:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
+    323:324:void setupListeners():158 -> onCreate
+    323:324:void onCreate(android.os.Bundle):75 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    303:305:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
-    303:305:void setupListeners():145 -> onCreate
-    303:305:void onCreate(android.os.Bundle):74 -> onCreate
-    306:312:void setupListeners():147:147 -> onCreate
-    306:312:void onCreate(android.os.Bundle):74 -> onCreate
-    313:314:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
-    313:314:void setupListeners():147 -> onCreate
-    313:314:void onCreate(android.os.Bundle):74 -> onCreate
+    325:327:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
+    325:327:void setupListeners():158 -> onCreate
+    325:327:void onCreate(android.os.Bundle):75 -> onCreate
+    328:334:void setupListeners():160:160 -> onCreate
+    328:334:void onCreate(android.os.Bundle):75 -> onCreate
+    335:336:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
+    335:336:void setupListeners():160 -> onCreate
+    335:336:void onCreate(android.os.Bundle):75 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    315:317:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
-    315:317:void setupListeners():147 -> onCreate
-    315:317:void onCreate(android.os.Bundle):74 -> onCreate
-    318:324:void setupListeners():162:162 -> onCreate
-    318:324:void onCreate(android.os.Bundle):74 -> onCreate
-    325:326:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
-    325:326:void setupListeners():162 -> onCreate
-    325:326:void onCreate(android.os.Bundle):74 -> onCreate
+    337:339:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
+    337:339:void setupListeners():160 -> onCreate
+    337:339:void onCreate(android.os.Bundle):75 -> onCreate
+    340:346:void setupListeners():175:175 -> onCreate
+    340:346:void onCreate(android.os.Bundle):75 -> onCreate
+    347:348:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
+    347:348:void setupListeners():175 -> onCreate
+    347:348:void onCreate(android.os.Bundle):75 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    327:329:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
-    327:329:void setupListeners():162 -> onCreate
-    327:329:void onCreate(android.os.Bundle):74 -> onCreate
-    330:336:void setupListeners():166:166 -> onCreate
-    330:336:void onCreate(android.os.Bundle):74 -> onCreate
-    337:338:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
-    337:338:void setupListeners():166 -> onCreate
-    337:338:void onCreate(android.os.Bundle):74 -> onCreate
+    349:351:void com.google.android.material.slider.BaseSlider.addOnChangeListener(com.google.android.material.slider.BaseOnChangeListener):999:999 -> onCreate
+    349:351:void setupListeners():175 -> onCreate
+    349:351:void onCreate(android.os.Bundle):75 -> onCreate
+    352:358:void setupListeners():179:179 -> onCreate
+    352:358:void onCreate(android.os.Bundle):75 -> onCreate
+    359:360:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
+    359:360:void setupListeners():179 -> onCreate
+    359:360:void onCreate(android.os.Bundle):75 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(2)"]}
-    339:341:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
-    339:341:void setupListeners():166 -> onCreate
-    339:341:void onCreate(android.os.Bundle):74 -> onCreate
-    342:344:void onCreate(android.os.Bundle):75:75 -> onCreate
-    345:349:void onCreate(android.os.Bundle):76:76 -> onCreate
-    0:2:void onResume():299:299 -> onResume
-    3:7:void onResume():300:300 -> onResume
-    8:9:void onResume():301:301 -> onResume
-    10:15:void onResume():302:302 -> onResume
-    16:18:void onResume():303:303 -> onResume
-    19:22:void onResume():305:305 -> onResume
-    23:25:void onResume():307:307 -> onResume
-    26:29:void onResume():308:308 -> onResume
-    0:1:void enableOverlay():243:243 -> s
+    361:363:void com.google.android.material.slider.BaseSlider.addOnSliderTouchListener(com.google.android.material.slider.BaseOnSliderTouchListener):1022:1022 -> onCreate
+    361:363:void setupListeners():179 -> onCreate
+    361:363:void onCreate(android.os.Bundle):75 -> onCreate
+    364:366:void onCreate(android.os.Bundle):76:76 -> onCreate
+    367:371:void onCreate(android.os.Bundle):77:77 -> onCreate
+    0:2:void onResume():313:313 -> onResume
+    3:7:void onResume():314:314 -> onResume
+    8:9:void onResume():315:315 -> onResume
+    10:15:void onResume():316:316 -> onResume
+    16:18:void onResume():317:317 -> onResume
+    19:22:void onResume():319:319 -> onResume
+    23:25:void onResume():321:321 -> onResume
+    26:29:void onResume():322:322 -> onResume
+    0:1:void enableOverlay():257:257 -> s
     2:5:void com.carperf.util.Prefs.setOverlayEnabled(boolean):91:91 -> s
-    2:5:void enableOverlay():243 -> s
+    2:5:void enableOverlay():257 -> s
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     6:19:void com.carperf.util.Prefs.setOverlayEnabled(boolean):91:91 -> s
-    6:19:void enableOverlay():243 -> s
-    20:25:void requestNotificationPermissionIfNeeded():290:290 -> s
-    20:25:void enableOverlay():244 -> s
-    26:33:void requestNotificationPermissionIfNeeded():291:291 -> s
-    26:33:void enableOverlay():244 -> s
-    34:42:void requestNotificationPermissionIfNeeded():293:293 -> s
-    34:42:void enableOverlay():244 -> s
-    43:44:void enableOverlay():245:245 -> s
+    6:19:void enableOverlay():257 -> s
+    20:25:void requestNotificationPermissionIfNeeded():304:304 -> s
+    20:25:void enableOverlay():258 -> s
+    26:33:void requestNotificationPermissionIfNeeded():305:305 -> s
+    26:33:void enableOverlay():258 -> s
+    34:42:void requestNotificationPermissionIfNeeded():307:307 -> s
+    34:42:void enableOverlay():258 -> s
+    43:44:void enableOverlay():259:259 -> s
     45:57:void com.carperf.lite.OverlayService.sync(android.content.Context):70:70 -> s
-    45:57:void enableOverlay():245 -> s
+    45:57:void enableOverlay():259 -> s
     58:60:void com.carperf.lite.OverlayService.sync(android.content.Context):72:72 -> s
-    58:60:void enableOverlay():245 -> s
-    61:64:void enableOverlay():246:246 -> s
-    0:1:boolean isOverlayActive():239:239 -> t
+    58:60:void enableOverlay():259 -> s
+    61:64:void enableOverlay():260:260 -> s
+    0:1:boolean isOverlayActive():253:253 -> t
     2:3:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> t
-    2:3:boolean isOverlayActive():239 -> t
+    2:3:boolean isOverlayActive():253 -> t
     4:8:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> t
-    4:8:boolean isOverlayActive():239 -> t
+    4:8:boolean isOverlayActive():253 -> t
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     9:14:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> t
-    9:14:boolean isOverlayActive():239 -> t
-    15:23:boolean isOverlayActive():239:239 -> t
-    1:2:void loadState():212:212 -> u
-    3:6:void loadState():213:213 -> u
+    9:14:boolean isOverlayActive():253 -> t
+    15:23:boolean isOverlayActive():253:253 -> t
+    1:2:void loadState():225:225 -> u
+    3:6:void loadState():226:226 -> u
     7:8:boolean com.carperf.util.Prefs.overlayLocked():119:119 -> u
-    7:8:void loadState():213 -> u
+    7:8:void loadState():226 -> u
     9:13:boolean com.carperf.util.Prefs.overlayLocked():119:119 -> u
-    9:13:void loadState():213 -> u
+    9:13:void loadState():226 -> u
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     14:17:boolean com.carperf.util.Prefs.overlayLocked():119:119 -> u
-    14:17:void loadState():213 -> u
-    18:20:void loadState():213:213 -> u
-    21:22:void loadState():214:214 -> u
-    23:24:int com.carperf.util.Prefs.overlayStyle():95:95 -> u
-    23:24:void loadState():214 -> u
-    25:28:int com.carperf.util.Prefs.overlayStyle():95:95 -> u
-    25:28:void loadState():214 -> u
+    14:17:void loadState():226 -> u
+    18:20:void loadState():226:226 -> u
+    21:24:void loadState():227:227 -> u
+    25:26:boolean com.carperf.util.Prefs.autoStartOnBoot():127:127 -> u
+    25:26:void loadState():227 -> u
+    27:30:boolean com.carperf.util.Prefs.autoStartOnBoot():127:127 -> u
+    27:30:void loadState():227 -> u
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    29:32:int com.carperf.util.Prefs.overlayStyle():95:95 -> u
-    29:32:void loadState():214 -> u
-    33:37:void loadState():215:215 -> u
-    38:40:void loadState():216:216 -> u
-    41:44:void loadState():218:218 -> u
-    45:48:int com.carperf.util.Prefs.overlayScalePercent():111:111 -> u
-    45:48:void loadState():218 -> u
+    31:34:boolean com.carperf.util.Prefs.autoStartOnBoot():127:127 -> u
+    31:34:void loadState():227 -> u
+    35:37:void loadState():227:227 -> u
+    38:39:void loadState():228:228 -> u
+    40:41:int com.carperf.util.Prefs.overlayStyle():95:95 -> u
+    40:41:void loadState():228 -> u
+    42:45:int com.carperf.util.Prefs.overlayStyle():95:95 -> u
+    42:45:void loadState():228 -> u
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    49:57:int com.carperf.util.Prefs.overlayScalePercent():111:111 -> u
-    49:57:void loadState():218 -> u
-    58:70:float clampStep(int,float,float,float):317:317 -> u
-    58:70:void loadState():218 -> u
-    71:76:float clampStep(int,float,float,float):318:318 -> u
-    71:76:void loadState():218 -> u
-    77:81:void loadState():219:219 -> u
-    82:107:void loadState():220:220 -> u
-    108:111:void loadState():222:222 -> u
-    112:115:int com.carperf.util.Prefs.overlayAlphaPercent():103:103 -> u
-    112:115:void loadState():222 -> u
+    46:49:int com.carperf.util.Prefs.overlayStyle():95:95 -> u
+    46:49:void loadState():228 -> u
+    50:54:void loadState():229:229 -> u
+    55:57:void loadState():230:230 -> u
+    58:61:void loadState():232:232 -> u
+    62:65:int com.carperf.util.Prefs.overlayScalePercent():111:111 -> u
+    62:65:void loadState():232 -> u
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    116:124:int com.carperf.util.Prefs.overlayAlphaPercent():103:103 -> u
-    116:124:void loadState():222 -> u
-    125:135:float clampStep(int,float,float,float):317:317 -> u
-    125:135:void loadState():222 -> u
-    136:141:float clampStep(int,float,float,float):318:318 -> u
-    136:141:void loadState():222 -> u
-    142:146:void loadState():223:223 -> u
-    147:170:void loadState():224:224 -> u
-    171:189:void loadState():225:225 -> u
-    190:195:void loadState():227:227 -> u
-    196:197:void setSwitchChecked(android.widget.CompoundButton,boolean):233:233 -> u
-    196:197:void loadState():227 -> u
-    198:200:void setSwitchChecked(android.widget.CompoundButton,boolean):234:234 -> u
-    198:200:void loadState():227 -> u
-    201:203:void loadState():228:228 -> u
-    0:5:void refreshStatus():262:262 -> v
-    6:12:void refreshStatus():264:264 -> v
-    13:33:void refreshStatus():265:265 -> v
-    34:36:void refreshStatus():266:266 -> v
+    66:74:int com.carperf.util.Prefs.overlayScalePercent():111:111 -> u
+    66:74:void loadState():232 -> u
+    75:87:float clampStep(int,float,float,float):331:331 -> u
+    75:87:void loadState():232 -> u
+    88:93:float clampStep(int,float,float,float):332:332 -> u
+    88:93:void loadState():232 -> u
+    94:98:void loadState():233:233 -> u
+    99:124:void loadState():234:234 -> u
+    125:128:void loadState():236:236 -> u
+    129:132:int com.carperf.util.Prefs.overlayAlphaPercent():103:103 -> u
+    129:132:void loadState():236 -> u
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    133:141:int com.carperf.util.Prefs.overlayAlphaPercent():103:103 -> u
+    133:141:void loadState():236 -> u
+    142:152:float clampStep(int,float,float,float):331:331 -> u
+    142:152:void loadState():236 -> u
+    153:158:float clampStep(int,float,float,float):332:332 -> u
+    153:158:void loadState():236 -> u
+    159:163:void loadState():237:237 -> u
+    164:187:void loadState():238:238 -> u
+    188:206:void loadState():239:239 -> u
+    207:212:void loadState():241:241 -> u
+    213:214:void setSwitchChecked(android.widget.CompoundButton,boolean):247:247 -> u
+    213:214:void loadState():241 -> u
+    215:217:void setSwitchChecked(android.widget.CompoundButton,boolean):248:248 -> u
+    215:217:void loadState():241 -> u
+    218:220:void loadState():242:242 -> u
+    0:5:void refreshStatus():276:276 -> v
+    6:12:void refreshStatus():278:278 -> v
+    13:33:void refreshStatus():279:279 -> v
+    34:36:void refreshStatus():280:280 -> v
     37:40:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> v
-    37:40:void refreshStatus():266 -> v
+    37:40:void refreshStatus():280 -> v
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     41:48:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> v
-    41:48:void refreshStatus():266 -> v
-    49:55:void refreshStatus():267:267 -> v
-    56:76:void refreshStatus():268:268 -> v
-    77:83:void refreshStatus():270:270 -> v
-    84:104:void refreshStatus():271:271 -> v
-    0:2:void selectStyle(int):202:202 -> w
+    41:48:void refreshStatus():280 -> v
+    49:55:void refreshStatus():281:281 -> v
+    56:76:void refreshStatus():282:282 -> v
+    77:83:void refreshStatus():284:284 -> v
+    84:104:void refreshStatus():285:285 -> v
+    0:2:void selectStyle(int):215:215 -> w
     3:6:int com.carperf.util.Prefs.overlayStyle():95:95 -> w
-    3:6:void selectStyle(int):202 -> w
+    3:6:void selectStyle(int):215 -> w
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     7:15:int com.carperf.util.Prefs.overlayStyle():95:95 -> w
-    7:15:void selectStyle(int):202 -> w
-    16:17:void selectStyle(int):205:205 -> w
+    7:15:void selectStyle(int):215 -> w
+    16:17:void selectStyle(int):218:218 -> w
     18:21:void com.carperf.util.Prefs.setOverlayStyle(int):99:99 -> w
-    18:21:void selectStyle(int):205 -> w
+    18:21:void selectStyle(int):218 -> w
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     22:32:void com.carperf.util.Prefs.setOverlayStyle(int):99:99 -> w
-    22:32:void selectStyle(int):205 -> w
-    33:37:void selectStyle(int):206:206 -> w
-    38:40:void selectStyle(int):207:207 -> w
-    41:46:void syncIfActive():256:256 -> w
-    41:46:void selectStyle(int):208 -> w
-    47:48:void syncIfActive():257:257 -> w
-    47:48:void selectStyle(int):208 -> w
+    22:32:void selectStyle(int):218 -> w
+    33:37:void selectStyle(int):219:219 -> w
+    38:40:void selectStyle(int):220:220 -> w
+    41:46:void syncIfActive():270:270 -> w
+    41:46:void selectStyle(int):221 -> w
+    47:48:void syncIfActive():271:271 -> w
+    47:48:void selectStyle(int):221 -> w
     49:61:void com.carperf.lite.OverlayService.sync(android.content.Context):70:70 -> w
-    49:61:void syncIfActive():257 -> w
-    49:61:void selectStyle(int):208 -> w
+    49:61:void syncIfActive():271 -> w
+    49:61:void selectStyle(int):221 -> w
     62:65:void com.carperf.lite.OverlayService.sync(android.content.Context):72:72 -> w
-    62:65:void syncIfActive():257 -> w
-    62:65:void selectStyle(int):208 -> w
-    0:6:void setupStyleButton(android.widget.TextView,boolean):183:183 -> x
-    7:9:void setupStyleButton(android.widget.TextView,boolean):184:184 -> x
-    10:28:void setupStyleButton(android.widget.TextView,boolean):185:185 -> x
-    29:39:void setupStyleButton(android.widget.TextView,boolean):186:186 -> x
-    40:42:void setupStyleButton(android.widget.TextView,boolean):188:188 -> x
-    43:61:void setupStyleButton(android.widget.TextView,boolean):189:189 -> x
-    62:69:void setupStyleButton(android.widget.TextView,boolean):190:190 -> x
-    0:1:void updateStyleButtons():195:195 -> y
+    62:65:void syncIfActive():271 -> w
+    62:65:void selectStyle(int):221 -> w
+    0:6:void setupStyleButton(android.widget.TextView,boolean):196:196 -> x
+    7:9:void setupStyleButton(android.widget.TextView,boolean):197:197 -> x
+    10:28:void setupStyleButton(android.widget.TextView,boolean):198:198 -> x
+    29:39:void setupStyleButton(android.widget.TextView,boolean):199:199 -> x
+    40:42:void setupStyleButton(android.widget.TextView,boolean):201:201 -> x
+    43:61:void setupStyleButton(android.widget.TextView,boolean):202:202 -> x
+    62:69:void setupStyleButton(android.widget.TextView,boolean):203:203 -> x
+    0:1:void updateStyleButtons():208:208 -> y
     2:3:int com.carperf.util.Prefs.overlayStyle():95:95 -> y
-    2:3:void updateStyleButtons():195 -> y
+    2:3:void updateStyleButtons():208 -> y
     4:8:int com.carperf.util.Prefs.overlayStyle():95:95 -> y
-    4:8:void updateStyleButtons():195 -> y
+    4:8:void updateStyleButtons():208 -> y
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     9:12:int com.carperf.util.Prefs.overlayStyle():95:95 -> y
-    9:12:void updateStyleButtons():195 -> y
-    13:23:void updateStyleButtons():196:196 -> y
-    24:33:void updateStyleButtons():197:197 -> y
-    34:44:void updateStyleButtons():198:198 -> y
+    9:12:void updateStyleButtons():208 -> y
+    13:23:void updateStyleButtons():209:209 -> y
+    24:33:void updateStyleButtons():210:210 -> y
+    34:44:void updateStyleButtons():211:211 -> y
 com.carperf.lite.MainActivity$$ExternalSyntheticLambda0 -> h0.a:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
@@ -73232,113 +73266,134 @@ com.carperf.lite.MainActivity$$ExternalSyntheticLambda0 -> h0.a:
       # {"id":"com.android.tools.r8.synthesized"}
     0:7:void h0.MainActivity$$ExternalSyntheticLambda0.<init>(com.carperf.lite.MainActivity,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    14:17:void com.carperf.lite.MainActivity.lambda$setupListeners$4(android.view.View):143:143 -> onClick
-    14:17:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    16:19:void com.carperf.lite.MainActivity.lambda$setupListeners$5(android.view.View):156:156 -> onClick
+    16:19:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
       # {"id":"com.android.tools.r8.synthesized"}
-    18:19:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    20:23:void com.carperf.lite.MainActivity.lambda$setupListeners$3(android.view.View):142:142 -> onClick
-    20:23:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    24:25:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    26:29:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):141:141 -> onClick
-    26:29:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    30:34:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):134:134 -> onClick
-    30:34:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    35:42:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):137:137 -> onClick
-    35:42:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    43:46:void com.carperf.util.Prefs.setOverlayLocked(boolean):123:123 -> onClick
-    43:46:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):137 -> onClick
+    20:21:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    22:25:void com.carperf.lite.MainActivity.lambda$setupListeners$4(android.view.View):155:155 -> onClick
+    22:25:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    26:27:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    28:31:void com.carperf.lite.MainActivity.lambda$setupListeners$3(android.view.View):154:154 -> onClick
+    28:31:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    32:36:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):144:144 -> onClick
+    32:36:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    37:42:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):147:147 -> onClick
+    37:42:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    43:44:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):148:148 -> onClick
+    43:44:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    45:48:void com.carperf.util.Prefs.setAutoStartOnBoot(boolean):131:131 -> onClick
+    45:48:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):148 -> onClick
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    43:46:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    47:59:void com.carperf.util.Prefs.setOverlayLocked(boolean):123:123 -> onClick
-    47:59:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):137 -> onClick
-    47:59:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    60:65:void com.carperf.lite.MainActivity.syncIfActive():256:256 -> onClick
-    60:65:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):138 -> onClick
-    60:65:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    66:67:void com.carperf.lite.MainActivity.syncIfActive():257:257 -> onClick
-    66:67:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):138 -> onClick
-    66:67:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    68:78:void com.carperf.lite.OverlayService.sync(android.content.Context):70:70 -> onClick
-    68:78:void com.carperf.lite.MainActivity.syncIfActive():257 -> onClick
-    68:78:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):138 -> onClick
-    68:78:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    79:82:void com.carperf.lite.OverlayService.sync(android.content.Context):72:72 -> onClick
-    79:82:void com.carperf.lite.MainActivity.syncIfActive():257 -> onClick
-    79:82:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):138 -> onClick
-    79:82:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    83:88:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):115:115 -> onClick
-    83:88:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    89:96:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):118:118 -> onClick
-    89:96:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    97:102:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):119:119 -> onClick
-    97:102:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    103:104:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):120:120 -> onClick
-    103:104:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    105:106:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):232:232 -> onClick
-    105:106:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):120 -> onClick
-    105:106:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    107:108:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):233:233 -> onClick
-    107:108:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):120 -> onClick
-    107:108:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    109:111:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):234:234 -> onClick
-    109:111:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):120 -> onClick
-    109:111:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    112:113:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):235:235 -> onClick
-    112:113:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):120 -> onClick
-    112:113:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    114:115:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):121:121 -> onClick
-    114:115:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    116:124:void com.carperf.lite.MainActivity.toast(java.lang.String):313:313 -> onClick
-    116:124:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):122 -> onClick
-    116:124:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    125:133:void com.carperf.lite.MainActivity.openOverlaySettings():276:276 -> onClick
-    125:133:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):123 -> onClick
-    125:133:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    134:153:void com.carperf.lite.MainActivity.openOverlaySettings():277:277 -> onClick
-    134:153:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):123 -> onClick
-    134:153:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    154:157:void com.carperf.lite.MainActivity.openOverlaySettings():279:279 -> onClick
-    154:157:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):123 -> onClick
-    154:157:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    158:166:void com.carperf.lite.MainActivity.openOverlaySettings():282:282 -> onClick
-    158:166:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):123 -> onClick
-    158:166:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    167:178:void com.carperf.lite.MainActivity.toast(java.lang.String):313:313 -> onClick
-    167:178:void com.carperf.lite.MainActivity.openOverlaySettings():284 -> onClick
-    167:178:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):123 -> onClick
-    167:178:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    179:182:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):127:127 -> onClick
-    179:182:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    183:184:void com.carperf.lite.MainActivity.disableOverlay():250:250 -> onClick
-    183:184:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):129 -> onClick
-    183:184:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    185:201:void com.carperf.util.Prefs.setOverlayEnabled(boolean):91:91 -> onClick
-    185:201:void com.carperf.lite.MainActivity.disableOverlay():250 -> onClick
-    185:201:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):129 -> onClick
-    185:201:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    202:203:void com.carperf.lite.MainActivity.disableOverlay():251:251 -> onClick
-    202:203:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):129 -> onClick
-    202:203:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    204:211:void com.carperf.lite.OverlayService.stop(android.content.Context):79:79 -> onClick
-    204:211:void com.carperf.lite.MainActivity.disableOverlay():251 -> onClick
-    204:211:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):129 -> onClick
-    204:211:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    212:215:void com.carperf.lite.MainActivity.disableOverlay():252:252 -> onClick
-    212:215:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):129 -> onClick
-    212:215:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-com.carperf.lite.MainActivity$$ExternalSyntheticLambda5 -> h0.b:
+    45:48:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    49:63:void com.carperf.util.Prefs.setAutoStartOnBoot(boolean):131:131 -> onClick
+    49:63:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):148 -> onClick
+    49:63:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    64:65:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):149:149 -> onClick
+    64:65:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    66:75:boolean com.carperf.util.Prefs.overlayEnabled():87:87 -> onClick
+    66:75:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):149 -> onClick
+    66:75:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    76:85:void com.carperf.lite.MainActivity.toast(java.lang.String):327:327 -> onClick
+    76:85:void com.carperf.lite.MainActivity.lambda$setupListeners$2(android.view.View):150 -> onClick
+    76:85:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    86:90:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):136:136 -> onClick
+    86:90:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    91:98:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):139:139 -> onClick
+    91:98:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    99:102:void com.carperf.util.Prefs.setOverlayLocked(boolean):123:123 -> onClick
+    99:102:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):139 -> onClick
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    99:102:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    103:115:void com.carperf.util.Prefs.setOverlayLocked(boolean):123:123 -> onClick
+    103:115:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):139 -> onClick
+    103:115:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    116:121:void com.carperf.lite.MainActivity.syncIfActive():270:270 -> onClick
+    116:121:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):140 -> onClick
+    116:121:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    122:123:void com.carperf.lite.MainActivity.syncIfActive():271:271 -> onClick
+    122:123:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):140 -> onClick
+    122:123:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    124:134:void com.carperf.lite.OverlayService.sync(android.content.Context):70:70 -> onClick
+    124:134:void com.carperf.lite.MainActivity.syncIfActive():271 -> onClick
+    124:134:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):140 -> onClick
+    124:134:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    135:138:void com.carperf.lite.OverlayService.sync(android.content.Context):72:72 -> onClick
+    135:138:void com.carperf.lite.MainActivity.syncIfActive():271 -> onClick
+    135:138:void com.carperf.lite.MainActivity.lambda$setupListeners$1(android.view.View):140 -> onClick
+    135:138:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    139:144:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):117:117 -> onClick
+    139:144:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    145:152:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):120:120 -> onClick
+    145:152:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    153:158:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):121:121 -> onClick
+    153:158:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    159:160:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):122:122 -> onClick
+    159:160:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    161:162:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):246:246 -> onClick
+    161:162:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):122 -> onClick
+    161:162:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    163:164:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):247:247 -> onClick
+    163:164:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):122 -> onClick
+    163:164:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    165:167:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):248:248 -> onClick
+    165:167:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):122 -> onClick
+    165:167:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    168:169:void com.carperf.lite.MainActivity.setSwitchChecked(android.widget.CompoundButton,boolean):249:249 -> onClick
+    168:169:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):122 -> onClick
+    168:169:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    170:171:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):123:123 -> onClick
+    170:171:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    172:180:void com.carperf.lite.MainActivity.toast(java.lang.String):327:327 -> onClick
+    172:180:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):124 -> onClick
+    172:180:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    181:189:void com.carperf.lite.MainActivity.openOverlaySettings():290:290 -> onClick
+    181:189:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):125 -> onClick
+    181:189:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    190:209:void com.carperf.lite.MainActivity.openOverlaySettings():291:291 -> onClick
+    190:209:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):125 -> onClick
+    190:209:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    210:213:void com.carperf.lite.MainActivity.openOverlaySettings():293:293 -> onClick
+    210:213:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):125 -> onClick
+    210:213:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    214:222:void com.carperf.lite.MainActivity.openOverlaySettings():296:296 -> onClick
+    214:222:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):125 -> onClick
+    214:222:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    223:234:void com.carperf.lite.MainActivity.toast(java.lang.String):327:327 -> onClick
+    223:234:void com.carperf.lite.MainActivity.openOverlaySettings():298 -> onClick
+    223:234:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):125 -> onClick
+    223:234:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    235:238:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):129:129 -> onClick
+    235:238:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    239:240:void com.carperf.lite.MainActivity.disableOverlay():264:264 -> onClick
+    239:240:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):131 -> onClick
+    239:240:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    241:255:void com.carperf.util.Prefs.setOverlayEnabled(boolean):91:91 -> onClick
+    241:255:void com.carperf.lite.MainActivity.disableOverlay():264 -> onClick
+    241:255:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):131 -> onClick
+    241:255:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    256:257:void com.carperf.lite.MainActivity.disableOverlay():265:265 -> onClick
+    256:257:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):131 -> onClick
+    256:257:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    258:265:void com.carperf.lite.OverlayService.stop(android.content.Context):79:79 -> onClick
+    258:265:void com.carperf.lite.MainActivity.disableOverlay():265 -> onClick
+    258:265:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):131 -> onClick
+    258:265:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    266:269:void com.carperf.lite.MainActivity.disableOverlay():266:266 -> onClick
+    266:269:void com.carperf.lite.MainActivity.lambda$setupListeners$0(android.view.View):131 -> onClick
+    266:269:void h0.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+com.carperf.lite.MainActivity$$ExternalSyntheticLambda6 -> h0.b:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int h0.MainActivity$$ExternalSyntheticLambda5.$r8$classId -> a
+    int h0.MainActivity$$ExternalSyntheticLambda6.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
-    com.carperf.lite.MainActivity com.carperf.lite.MainActivity$$InternalSyntheticLambda$1$95b0d51d7eba671ea2fad296729007bcbec070a7c179f82aff5f878acfe59b47$5.f$0 -> b
+    com.carperf.lite.MainActivity com.carperf.lite.MainActivity$$InternalSyntheticLambda$1$95b0d51d7eba671ea2fad296729007bcbec070a7c179f82aff5f878acfe59b47$6.f$0 -> b
       # {"id":"com.android.tools.r8.synthesized"}
-    0:7:void h0.MainActivity$$ExternalSyntheticLambda5.<init>(com.carperf.lite.MainActivity,int):0:0 -> <init>
+    0:7:void h0.MainActivity$$ExternalSyntheticLambda6.<init>(com.carperf.lite.MainActivity,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    5:32:void com.carperf.lite.MainActivity.lambda$setupListeners$6(com.google.android.material.slider.Slider,float,boolean):163:163 -> a
+    5:32:void com.carperf.lite.MainActivity.lambda$setupListeners$7(com.google.android.material.slider.Slider,float,boolean):176:176 -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"(F)V"}
-    33:54:void com.carperf.lite.MainActivity.lambda$setupListeners$6(com.google.android.material.slider.Slider,float,boolean):164:164 -> a
-    55:83:void com.carperf.lite.MainActivity.lambda$setupListeners$5(com.google.android.material.slider.Slider,float,boolean):146:146 -> a
+    33:54:void com.carperf.lite.MainActivity.lambda$setupListeners$7(com.google.android.material.slider.Slider,float,boolean):177:177 -> a
+    55:83:void com.carperf.lite.MainActivity.lambda$setupListeners$6(com.google.android.material.slider.Slider,float,boolean):159:159 -> a
 com.carperf.lite.MainActivity$1 -> h0.c:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     int h0.MainActivity$1.$r8$classId -> a
@@ -73901,21 +73956,21 @@ com.carperf.lite.OverlayService -> com.carperf.lite.OverlayService:
     239:240:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
     241:242:void com.carperf.lite.OverlayController.reconcile():106:106 -> onStartCommand
     241:242:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
-    243:246:int com.carperf.util.Prefs.overlayX():144:144 -> onStartCommand
+    243:246:int com.carperf.util.Prefs.overlayX():152:152 -> onStartCommand
     243:246:void com.carperf.lite.OverlayController.reconcile():107 -> onStartCommand
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     243:246:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
-    247:254:int com.carperf.util.Prefs.overlayX():144:144 -> onStartCommand
+    247:254:int com.carperf.util.Prefs.overlayX():152:152 -> onStartCommand
     247:254:void com.carperf.lite.OverlayController.reconcile():107 -> onStartCommand
     247:254:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
-    255:258:int com.carperf.util.Prefs.overlayY():148:148 -> onStartCommand
+    255:258:int com.carperf.util.Prefs.overlayY():156:156 -> onStartCommand
     255:258:void com.carperf.lite.OverlayController.reconcile():108 -> onStartCommand
     255:258:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
-    259:262:int com.carperf.util.Prefs.overlayY():148:148 -> onStartCommand
+    259:262:int com.carperf.util.Prefs.overlayY():156:156 -> onStartCommand
     259:262:void com.carperf.lite.OverlayController.reconcile():108 -> onStartCommand
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     259:262:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
-    263:271:int com.carperf.util.Prefs.overlayY():148:148 -> onStartCommand
+    263:271:int com.carperf.util.Prefs.overlayY():156:156 -> onStartCommand
     263:271:void com.carperf.lite.OverlayController.reconcile():108 -> onStartCommand
     263:271:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
     272:275:void com.carperf.lite.OverlayController.reconcile():113:113 -> onStartCommand
@@ -73978,10 +74033,10 @@ com.carperf.lite.OverlayService -> com.carperf.lite.OverlayService:
     465:469:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
     470:473:void com.carperf.lite.OverlayController.reconcile():134:134 -> onStartCommand
     470:473:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
-    474:485:float com.carperf.util.Prefs.tempThreshold():157:157 -> onStartCommand
+    474:485:float com.carperf.util.Prefs.tempThreshold():165:165 -> onStartCommand
     474:485:void com.carperf.lite.OverlayController.reconcile():134 -> onStartCommand
     474:485:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
-    486:495:float com.carperf.util.Prefs.memThreshold():165:165 -> onStartCommand
+    486:495:float com.carperf.util.Prefs.memThreshold():173:173 -> onStartCommand
     486:495:void com.carperf.lite.OverlayController.reconcile():134 -> onStartCommand
     486:495:int onStartCommand(android.content.Intent,int,int):115 -> onStartCommand
     496:497:void com.carperf.overlay.OverlayView.setThresholds(float,float):143:143 -> onStartCommand
@@ -75062,11 +75117,11 @@ com.carperf.overlay.OverlayView -> com.carperf.overlay.OverlayView:
     175:178:boolean onTouchEvent(android.view.MotionEvent):186 -> onTouchEvent
     179:182:void com.carperf.lite.OverlayController$1.onDragEnd():87:87 -> onTouchEvent
     179:182:boolean onTouchEvent(android.view.MotionEvent):186 -> onTouchEvent
-    183:188:void com.carperf.util.Prefs.setOverlayPosition(int,int):152:152 -> onTouchEvent
+    183:188:void com.carperf.util.Prefs.setOverlayPosition(int,int):160:160 -> onTouchEvent
     183:188:void com.carperf.lite.OverlayController$1.onDragEnd():87 -> onTouchEvent
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     183:188:boolean onTouchEvent(android.view.MotionEvent):186 -> onTouchEvent
-    189:208:void com.carperf.util.Prefs.setOverlayPosition(int,int):152:152 -> onTouchEvent
+    189:208:void com.carperf.util.Prefs.setOverlayPosition(int,int):160:160 -> onTouchEvent
     189:208:void com.carperf.lite.OverlayController$1.onDragEnd():87 -> onTouchEvent
     189:208:boolean onTouchEvent(android.view.MotionEvent):186 -> onTouchEvent
     209:214:boolean onTouchEvent(android.view.MotionEvent):187:187 -> onTouchEvent
@@ -90140,92 +90195,92 @@ com.google.android.material.slider.BaseSlider -> I0.f:
     220:234:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     235:239:void onStopTrackingTouch():2822:2822 -> onTouchEvent
     235:239:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    240:242:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166:166 -> onTouchEvent
+    240:242:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179:179 -> onTouchEvent
     240:242:void onStopTrackingTouch():2822 -> onTouchEvent
     240:242:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    243:249:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):173:173 -> onTouchEvent
-    243:249:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    243:249:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):186:186 -> onTouchEvent
+    243:249:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     243:249:void onStopTrackingTouch():2822 -> onTouchEvent
     243:249:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    250:259:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):176:176 -> onTouchEvent
-    250:259:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    250:259:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):189:189 -> onTouchEvent
+    250:259:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     250:259:void onStopTrackingTouch():2822 -> onTouchEvent
     250:259:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     260:263:void com.carperf.util.Prefs.setOverlayAlphaPercent(int):107:107 -> onTouchEvent
-    260:263:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):176 -> onTouchEvent
+    260:263:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):189 -> onTouchEvent
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    260:263:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    260:263:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     260:263:void onStopTrackingTouch():2822 -> onTouchEvent
     260:263:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     264:276:void com.carperf.util.Prefs.setOverlayAlphaPercent(int):107:107 -> onTouchEvent
-    264:276:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):176 -> onTouchEvent
-    264:276:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    264:276:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):189 -> onTouchEvent
+    264:276:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     264:276:void onStopTrackingTouch():2822 -> onTouchEvent
     264:276:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    277:282:void com.carperf.lite.MainActivity.syncIfActive():256:256 -> onTouchEvent
-    277:282:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):177 -> onTouchEvent
-    277:282:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    277:282:void com.carperf.lite.MainActivity.syncIfActive():270:270 -> onTouchEvent
+    277:282:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):190 -> onTouchEvent
+    277:282:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     277:282:void onStopTrackingTouch():2822 -> onTouchEvent
     277:282:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    283:284:void com.carperf.lite.MainActivity.syncIfActive():257:257 -> onTouchEvent
-    283:284:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):177 -> onTouchEvent
-    283:284:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    283:284:void com.carperf.lite.MainActivity.syncIfActive():271:271 -> onTouchEvent
+    283:284:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):190 -> onTouchEvent
+    283:284:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     283:284:void onStopTrackingTouch():2822 -> onTouchEvent
     283:284:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     285:293:void com.carperf.lite.OverlayService.sync(android.content.Context):70:70 -> onTouchEvent
-    285:293:void com.carperf.lite.MainActivity.syncIfActive():257 -> onTouchEvent
-    285:293:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):177 -> onTouchEvent
-    285:293:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    285:293:void com.carperf.lite.MainActivity.syncIfActive():271 -> onTouchEvent
+    285:293:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):190 -> onTouchEvent
+    285:293:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     285:293:void onStopTrackingTouch():2822 -> onTouchEvent
     285:293:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     294:297:void com.carperf.lite.OverlayService.sync(android.content.Context):72:72 -> onTouchEvent
-    294:297:void com.carperf.lite.MainActivity.syncIfActive():257 -> onTouchEvent
-    294:297:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):177 -> onTouchEvent
-    294:297:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):166 -> onTouchEvent
+    294:297:void com.carperf.lite.MainActivity.syncIfActive():271 -> onTouchEvent
+    294:297:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(com.google.android.material.slider.Slider):190 -> onTouchEvent
+    294:297:void com.carperf.lite.MainActivity$2.onStopTrackingTouch(java.lang.Object):179 -> onTouchEvent
     294:297:void onStopTrackingTouch():2822 -> onTouchEvent
     294:297:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    298:300:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147:147 -> onTouchEvent
+    298:300:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160:160 -> onTouchEvent
     298:300:void onStopTrackingTouch():2822 -> onTouchEvent
     298:300:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    301:307:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):154:154 -> onTouchEvent
-    301:307:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    301:307:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):167:167 -> onTouchEvent
+    301:307:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     301:307:void onStopTrackingTouch():2822 -> onTouchEvent
     301:307:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    308:317:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):157:157 -> onTouchEvent
-    308:317:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    308:317:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):170:170 -> onTouchEvent
+    308:317:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     308:317:void onStopTrackingTouch():2822 -> onTouchEvent
     308:317:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     318:321:void com.carperf.util.Prefs.setOverlayScalePercent(int):115:115 -> onTouchEvent
-    318:321:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):157 -> onTouchEvent
+    318:321:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):170 -> onTouchEvent
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    318:321:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    318:321:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     318:321:void onStopTrackingTouch():2822 -> onTouchEvent
     318:321:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     322:334:void com.carperf.util.Prefs.setOverlayScalePercent(int):115:115 -> onTouchEvent
-    322:334:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):157 -> onTouchEvent
-    322:334:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    322:334:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):170 -> onTouchEvent
+    322:334:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     322:334:void onStopTrackingTouch():2822 -> onTouchEvent
     322:334:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    335:340:void com.carperf.lite.MainActivity.syncIfActive():256:256 -> onTouchEvent
-    335:340:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):158 -> onTouchEvent
-    335:340:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    335:340:void com.carperf.lite.MainActivity.syncIfActive():270:270 -> onTouchEvent
+    335:340:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):171 -> onTouchEvent
+    335:340:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     335:340:void onStopTrackingTouch():2822 -> onTouchEvent
     335:340:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
-    341:342:void com.carperf.lite.MainActivity.syncIfActive():257:257 -> onTouchEvent
-    341:342:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):158 -> onTouchEvent
-    341:342:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    341:342:void com.carperf.lite.MainActivity.syncIfActive():271:271 -> onTouchEvent
+    341:342:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):171 -> onTouchEvent
+    341:342:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     341:342:void onStopTrackingTouch():2822 -> onTouchEvent
     341:342:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     343:351:void com.carperf.lite.OverlayService.sync(android.content.Context):70:70 -> onTouchEvent
-    343:351:void com.carperf.lite.MainActivity.syncIfActive():257 -> onTouchEvent
-    343:351:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):158 -> onTouchEvent
-    343:351:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    343:351:void com.carperf.lite.MainActivity.syncIfActive():271 -> onTouchEvent
+    343:351:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):171 -> onTouchEvent
+    343:351:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     343:351:void onStopTrackingTouch():2822 -> onTouchEvent
     343:351:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     352:356:void com.carperf.lite.OverlayService.sync(android.content.Context):72:72 -> onTouchEvent
-    352:356:void com.carperf.lite.MainActivity.syncIfActive():257 -> onTouchEvent
-    352:356:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):158 -> onTouchEvent
-    352:356:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):147 -> onTouchEvent
+    352:356:void com.carperf.lite.MainActivity.syncIfActive():271 -> onTouchEvent
+    352:356:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(com.google.android.material.slider.Slider):171 -> onTouchEvent
+    352:356:void com.carperf.lite.MainActivity$1.onStopTrackingTouch(java.lang.Object):160 -> onTouchEvent
     352:356:void onStopTrackingTouch():2822 -> onTouchEvent
     352:356:boolean onTouchEvent(android.view.MotionEvent):2418 -> onTouchEvent
     357:360:boolean onTouchEvent(android.view.MotionEvent):2420:2420 -> onTouchEvent
@@ -90264,9 +90319,9 @@ com.google.android.material.slider.BaseSlider -> I0.f:
     39:47:void onVisibilityChanged(android.view.View,int):1870 -> onVisibilityChanged
     0:16:void onStartTrackingTouch():2814:2814 -> p
     17:21:void onStartTrackingTouch():2815:2815 -> p
-    22:25:void com.carperf.lite.MainActivity$2.onStartTrackingTouch(java.lang.Object):166:166 -> p
+    22:25:void com.carperf.lite.MainActivity$2.onStartTrackingTouch(java.lang.Object):179:179 -> p
     22:25:void onStartTrackingTouch():2815 -> p
-    26:31:void com.carperf.lite.MainActivity$1.onStartTrackingTouch(java.lang.Object):147:147 -> p
+    26:31:void com.carperf.lite.MainActivity$1.onStartTrackingTouch(java.lang.Object):160:160 -> p
     26:31:void onStartTrackingTouch():2815 -> p
     6:22:java.lang.String formatValue(float):2736:2736 -> q
     6:22:void setValueForLabel(com.google.android.material.tooltip.TooltipDrawable,float):2740 -> q

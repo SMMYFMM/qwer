@@ -30,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
     private OverlayView preview;
     private CompoundButton swOverlay;
     private CompoundButton swLock;
+    private CompoundButton swAutostart;
     private TextView tvStatus;
     private TextView tvScale;
     private TextView tvAlpha;
@@ -80,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
         preview = findViewById(R.id.preview);
         swOverlay = findViewById(R.id.sw_overlay);
         swLock = findViewById(R.id.sw_lock);
+        swAutostart = findViewById(R.id.sw_autostart);
         tvStatus = findViewById(R.id.tv_status);
         tvScale = findViewById(R.id.tv_scale);
         tvAlpha = findViewById(R.id.tv_alpha);
@@ -136,6 +138,17 @@ public class MainActivity extends AppCompatActivity {
             }
             prefs.setOverlayLocked(swLock.isChecked());
             syncIfActive();
+        });
+
+        swAutostart.setOnClickListener(v -> {
+            if (loading) {
+                return;
+            }
+            boolean checked = swAutostart.isChecked();
+            prefs.setAutoStartOnBoot(checked);
+            if (checked && !prefs.overlayEnabled()) {
+                toast("开机自启已开启；请同时打开上方“显示悬浮窗”");
+            }
         });
 
         styleBar.setOnClickListener(v -> selectStyle(Prefs.STYLE_BAR));
@@ -211,6 +224,7 @@ public class MainActivity extends AppCompatActivity {
     private void loadState() {
         loading = true;
         swLock.setChecked(prefs.overlayLocked());
+        swAutostart.setChecked(prefs.autoStartOnBoot());
         int style = prefs.overlayStyle();
         preview.setStyle(style);
         updateStyleButtons();

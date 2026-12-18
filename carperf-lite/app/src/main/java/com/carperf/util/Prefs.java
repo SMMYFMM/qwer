@@ -123,6 +123,14 @@ public class Prefs {
         sp.edit().putBoolean("overlay_locked", v).apply();
     }
 
+    public boolean autoStartOnBoot() {
+        return sp.getBoolean("auto_start_boot", false);
+    }
+
+    public void setAutoStartOnBoot(boolean v) {
+        sp.edit().putBoolean("auto_start_boot", v).apply();
+    }
+
     /** 沿用旧 key（overlay_spark）保持升级兼容；现在表示悬浮窗是否显示每核负载。 */
     public boolean overlayShowCoreLoads() {
         return sp.getBoolean("overlay_spark", true);

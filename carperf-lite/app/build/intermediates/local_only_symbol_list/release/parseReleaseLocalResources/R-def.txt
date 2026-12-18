@@ -33,6 +33,7 @@ id slider_scale
 id style_bar
 id style_capsule
 id style_dashboard
+id sw_autostart
 id sw_lock
 id sw_overlay
 id tv_alpha

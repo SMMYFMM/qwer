@@ -24,7 +24,8 @@ public class BootReceiver extends BroadcastReceiver {
             return;
         }
         Prefs prefs = Prefs.get(context);
-        if (!prefs.overlayEnabled() || !Settings.canDrawOverlays(context)) {
+        if (!prefs.overlayEnabled() || !prefs.autoStartOnBoot()
+                || !Settings.canDrawOverlays(context)) {
             return;
         }
         Intent service = new Intent(context, OverlayService.class)

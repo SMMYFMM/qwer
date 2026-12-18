@@ -5739,7 +5739,6 @@ androidx.core.content.ContextCompat:
     public static boolean isDeviceProtectedStorage(android.content.Context)
     public static boolean startActivities(android.content.Context,android.content.Intent[])
     public static void startActivity(android.content.Context,android.content.Intent,android.os.Bundle)
-    public static void startForegroundService(android.content.Context,android.content.Intent)
 androidx.core.content.ContextKt
 androidx.core.content.FileProvider$Api21Impl
 androidx.core.content.FileProvider$PathStrategy
@@ -29859,6 +29858,7 @@ com.carperf.overlay.OverlayView:
     public final void setThresholds(float,float)
     public static int withAlpha(int,int)
 com.carperf.util.Prefs:
+    public final boolean autoStartOnBoot()
     public final float memThreshold()
     public final int overlayAlphaPercent()
     public final boolean overlayEnabled()
@@ -29867,6 +29867,7 @@ com.carperf.util.Prefs:
     public final int overlayStyle()
     public static int overlayX()
     public static int overlayY()
+    public static void setAutoStartOnBoot()
     public static void setOverlayAlphaPercent()
     public final void setOverlayEnabled(boolean)
     public static void setOverlayLocked()
