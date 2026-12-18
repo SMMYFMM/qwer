@@ -7,6 +7,8 @@ import android.database.sqlite.SQLiteDatabase;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.carperf.model.AppSample;
+import com.carperf.model.AppUsageInfo;
 import com.carperf.model.EventInfo;
 import com.carperf.model.MetricSnapshot;
 import com.carperf.model.RangeStats;
@@ -173,6 +175,40 @@ public class MetricsStore {
         });
     }
 
+    public void recordAppUsageAsync(long sessionId, long ts, List<AppSample> list) {
+        if (sessionId <= 0 || list == null || list.isEmpty()) {
+            return;
+        }
+        writer.execute(() -> {
+            try {
+                SQLiteDatabase db = helper.getWritableDatabase();
+                db.beginTransaction();
+                try {
+                    for (AppSample a : list) {
+                        if (a == null || a.pkg == null || a.pkg.isEmpty()) {
+                            continue;
+                        }
+                        ContentValues v = new ContentValues();
+                        v.put("session_id", sessionId);
+                        v.put("ts", ts);
+                        v.put("pkg", a.pkg);
+                        v.put("label", a.label);
+                        v.put("cpu_pct", a.cpuPct);
+                        v.put("mem_mb", a.memMb);
+                        v.put("fg_sec", a.fgSec);
+                        v.put("rx_bytes", a.rxBytes);
+                        v.put("tx_bytes", a.txBytes);
+                        db.insert("app_samples", null, v);
+                    }
+                    db.setTransactionSuccessful();
+                } finally {
+                    db.endTransaction();
+                }
+            } catch (Exception ignored) {
+            }
+        });
+    }
+
     public void addEventAsync(long sessionId, String type, int level, String message) {
         writer.execute(() -> {
             try {
@@ -194,6 +230,7 @@ public class MetricsStore {
             try {
                 SQLiteDatabase db = helper.getWritableDatabase();
                 db.delete("samples", "ts < ?", new String[]{String.valueOf(cutoff)});
+                db.delete("app_samples", "ts < ?", new String[]{String.valueOf(cutoff)});
                 db.delete("events", "ts < ?", new String[]{String.valueOf(cutoff)});
                 db.delete("sessions", "COALESCE(end_ts, start_ts) < ?", new String[]{String.valueOf(cutoff)});
             } catch (Exception ignored) {
@@ -206,6 +243,7 @@ public class MetricsStore {
             try {
                 SQLiteDatabase db = helper.getWritableDatabase();
                 db.delete("samples", null, null);
+                db.delete("app_samples", null, null);
                 db.delete("events", null, null);
                 db.delete("sessions", null, null);
             } catch (Exception ignored) {
@@ -291,6 +329,43 @@ public class MetricsStore {
         } catch (Exception ignored) {
         }
         return st;
+    }
+
+    public List<AppUsageInfo> queryAppUsage(long startTs, long endTs, int limit) {
+        List<AppUsageInfo> out = new ArrayList<>();
+        String sql = "SELECT pkg, MAX(label), COUNT(*),"
+                + " AVG(CASE WHEN cpu_pct>=0 THEN cpu_pct END),"
+                + " MAX(CASE WHEN cpu_pct>=0 THEN cpu_pct END),"
+                + " AVG(CASE WHEN mem_mb>=0 THEN mem_mb END),"
+                + " MAX(CASE WHEN mem_mb>=0 THEN mem_mb END),"
+                + " SUM(CASE WHEN fg_sec>0 THEN fg_sec ELSE 0 END),"
+                + " SUM(CASE WHEN rx_bytes>0 THEN rx_bytes ELSE 0 END),"
+                + " SUM(CASE WHEN tx_bytes>0 THEN tx_bytes ELSE 0 END)"
+                + " FROM app_samples WHERE ts>=? AND ts<=? GROUP BY pkg"
+                + " ORDER BY COALESCE(MAX(CASE WHEN cpu_pct>=0 THEN cpu_pct END),0) DESC,"
+                + " COALESCE(MAX(CASE WHEN mem_mb>=0 THEN mem_mb END),0) DESC,"
+                + " SUM(CASE WHEN fg_sec>0 THEN fg_sec ELSE 0 END) DESC"
+                + " LIMIT ?";
+        try (Cursor c = helper.getReadableDatabase().rawQuery(sql,
+                new String[]{String.valueOf(startTs), String.valueOf(endTs), String.valueOf(Math.max(1, limit))})) {
+            while (c.moveToNext()) {
+                AppUsageInfo info = new AppUsageInfo();
+                info.pkg = c.getString(0);
+                info.label = c.isNull(1) || c.getString(1) == null || c.getString(1).isEmpty()
+                        ? info.pkg : c.getString(1);
+                info.samples = c.getLong(2);
+                info.avgCpu = getFloatOrNeg(c, 3);
+                info.maxCpu = getFloatOrNeg(c, 4);
+                info.avgMem = getFloatOrNeg(c, 5);
+                info.maxMem = getFloatOrNeg(c, 6);
+                info.fgSec = c.isNull(7) ? 0f : (float) c.getDouble(7);
+                info.rxBytes = c.isNull(8) ? 0 : c.getLong(8);
+                info.txBytes = c.isNull(9) ? 0 : c.getLong(9);
+                out.add(info);
+            }
+        } catch (Exception ignored) {
+        }
+        return out;
     }
 
     public List<EventInfo> queryEvents(long startTs, long endTs, int limit) {

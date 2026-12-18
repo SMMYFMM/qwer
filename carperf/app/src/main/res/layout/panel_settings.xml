@@ -951,9 +951,18 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
-                    android:text="ADB 快速授权（可选）"
+                    android:text="ADB 快速授权（可选 · 含应用占用）"
                     android:textColor="@color/text_mute"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="无线 ADB 连接车机后执行：GET_USAGE_STATS 解锁各应用前台时长/流量，DUMP 解锁各应用 CPU/内存（部分车机 ROM 可能限制 dumpsys，届时自动降级）"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/text_mute"
+                    android:textSize="9.5sp" />
 
                 <TextView
                     android:id="@+id/tv_adb_commands"

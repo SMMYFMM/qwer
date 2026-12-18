@@ -2,8 +2,8 @@
 
 面向 **Android 9（API 28）横屏车机** 的性能监控与后台记录应用，针对 **1920×720 / 10.2 英寸** 屏幕做了专门布局与 DPI 自适应，视觉采用 2026 主流的深色玻璃拟态 + 高对比霓虹数据色风格。
 
-- 安装包：[/workspace/CarPerf-1.0.0.apk](../CarPerf-1.0.0.apk) 或 [dist/CarPerf-1.0.0.apk](dist/CarPerf-1.0.0.apk)（2.3 MB，release 构建 + R8 压缩资源裁剪，使用 debug 密钥签名，可直接侧载）
-- 包名：`com.carperf.monitor` · 版本：`1.0.0` · minSdk 28 · targetSdk 34 · compileSdk 35
+- 安装包：[/workspace/CarPerf-1.1.0.apk](../CarPerf-1.1.0.apk) 或 [dist/CarPerf-1.1.0.apk](dist/CarPerf-1.1.0.apk)（约 2.4 MB，release 构建 + R8 压缩资源裁剪，使用 debug 密钥签名，可直接侧载）
+- 包名：`com.carperf.monitor` · 版本：`1.1.0` · minSdk 28 · targetSdk 34 · compileSdk 35
 
 ---
 
@@ -28,8 +28,9 @@
   - 系统状态：网络类型与上下行、存储占用与剩余、GPU、系统负载。
 - **历史记录**：
   - 时间范围：10 分钟 / 1 小时 / 6 小时 / 24 小时 / 7 天；最近 15 个录制会话一键切换。
-  - 统计摘要：平均 CPU、峰值 CPU、平均内存、最高温度、样本数。
+  - 统计摘要：平均 CPU、峰值 CPU、平均内存、峰值内存、最高温度、样本数。
   - 趋势总览图（自动降采样，任何时间范围最多约 240 个点，查询流畅）。
+  - **应用占用排行**：录制时每 5 秒采集一次，按 CPU / 内存 / 前台分别取 Top 合并；显示各应用 CPU 均值与峰值（换算为整机占比）、内存均值与峰值（PSS）、前台时长、上下行流量。需通过无线 ADB 执行授权命令（见第三节），未授权时仍可正常记录整机指标。
   - 告警事件列表（温度/内存超阈值与恢复、严重级别着色）。
   - 导出 CSV 并支持系统分享 / 复制路径。
 - **设置**：
@@ -45,10 +46,11 @@
 - 应用切后台、锁屏、划掉最近任务后仍可继续录制（取决于车机后台策略，见适配章节）。
 - 告警阈值边沿触发 + 回差解除，不重复刷事件；默认采样 1 秒约 10–15 MB/天，默认保留 3 天。
 - CSV 导出字段：时间、时间戳、CPU%、频率、SoC 温度、内存%、可用内存、交换、电池电量/温度/电压/状态、GPU%、GPU 频率、上下行字节/秒、存储%、负载、每核占用与网络类型（extra）。
+- 应用占用另存 `app_samples` 表（每 5 秒最多 12 个应用），不影响原有 1 秒整机采样节奏。
 
 ---
 
-## 二、采集指标与数据来源（无 Root / 无 ADB 依赖）
+## 二、采集指标与数据来源（无 Root；应用占用可选 ADB 授权）
 
 | 指标 | 来源 | 说明 |
 |---|---|---|
@@ -61,6 +63,10 @@
 | 网络上下行 | `TrafficStats` 总流量差分 | 同时识别 Wi-Fi / 以太网 / 蜂窝 |
 | 存储 | `StatFs(/data)` 每 5 秒缓存 | 已用比例与剩余空间 |
 | 系统负载 | `/proc/loadavg` | 与核心数一起显示 |
+| 各应用 CPU | `dumpsys cpuinfo`（ADB 授予 DUMP） | 按核心数换算为整机占比 0–100% |
+| 各应用内存 | `dumpsys meminfo`（ADB 授予 DUMP） | 取 PSS，换算为 MB |
+| 各应用前台时长 | `UsageStatsManager`（ADB appops `GET_USAGE_STATS`） | 每 5 秒窗口累计前台秒数 |
+| 各应用流量 | `TrafficStats` 按 uid 差分 | 系统不支持时自动省略 |
 | 界面 FPS | 未采集 | Android 9 第三方应用无法获取系统级帧率，不做假数据 |
 
 > 所有 `/proc`、`/sys` 读取均做了容错和降级。不同车机厂商内核开放节点不同，**温度与 GPU 是最可能出现差异的两项**，设置页「设备信息与诊断」会直接显示实际读到的节点与数值，方便确认。
@@ -71,7 +77,7 @@
 
 ### 1. 安装
 ```bash
-adb install -r CarPerf-1.0.0.apk
+adb install -r CarPerf-1.1.0.apk
 # 或把 APK 拷到 U 盘，用车机文件管理器打开安装（需允许未知来源）
 ```
 
@@ -80,14 +86,19 @@ adb install -r CarPerf-1.0.0.apk
 2. Android 9 导出 CSV 到公共目录需要存储权限：首次点击「导出 CSV」时授权，或在设置页点「存储权限 → 去开启」。
 3. 建议开启电池优化白名单（设置 → 权限与保活）。
 
-### 3. ADB 快速授权
+### 3. ADB 快速授权（支持无线 ADB）
+先通过无线 ADB 连接车机（例如 `adb connect 192.168.x.x:5555`），再执行：
 ```bash
 adb shell appops set com.carperf.monitor SYSTEM_ALERT_WINDOW allow
 adb shell pm grant com.carperf.monitor android.permission.WRITE_EXTERNAL_STORAGE
 adb shell dumpsys deviceidle whitelist +com.carperf.monitor
+# 应用占用：前台时长 / 流量
+adb shell appops set com.carperf.monitor GET_USAGE_STATS allow
+# 应用占用：各应用 CPU / 内存（DUMP 为开发权限，pm grant 可直接授予）
+adb shell pm grant com.carperf.monitor android.permission.DUMP
 adb shell am start -n com.carperf.monitor/.ui.MainActivity
 ```
-应用内 **设置 → 权限与保活** 也提供「复制命令」，可直接粘贴到手机/电脑终端。
+应用内 **设置 → 权限与保活 → ADB 快速授权** 也提供「复制命令」，可直接粘贴到手机/电脑终端。极少数车机 ROM 会限制第三方进程执行 `dumpsys`，此时应用占用会自动降级为只显示前台时长与流量；设置页诊断信息会显示两项权限的授权状态。
 
 ### 4. 车机保活建议（厂商 ROM 差异较大）
 - 在车机「设置 → 应用管理 → CarPerf」中允许 **自启动 / 后台运行 / 关联启动**。
@@ -101,7 +112,7 @@ adb shell am start -n com.carperf.monitor/.ui.MainActivity
 - 背景 `#070B10`，卡片为 22dp 大圆角渐变玻璃（`#17222E → #0E151E`，1px 高光描边）。
 - 主色电光青 `#2DE2C4`、辅色电光紫 `#8C7BFF`、温度琥珀 `#FFB454`、告警红 `#FF5E6C`。
 - 等宽数字特性（`tnum`）保证采样跳动不抖动；信息层级采用中英双语微标签（`LIVE TELEMETRY` / `COLLECTION` 等）。
-- 所有图表（圆环、核心柱状、多序列趋势、迷你 Sparkline、悬浮窗）均为自绘 Canvas，无第三方图表库、无 Compose 运行时开销，APK 仅 ~12 MB。
+- 所有图表（圆环、核心柱状、多序列趋势、迷你 Sparkline、悬浮窗）均为自绘 Canvas，无第三方图表库、无 Compose 运行时开销，APK 仅约 2.4 MB。
 - 自适应 1920×720 横屏及任意 DPI；支持 80%–150% 界面缩放。
 
 ---
@@ -121,10 +132,11 @@ carperf/
 │   │   ├── NetReader.java           # TrafficStats
 │   │   ├── BatteryParser.java       # 电池广播解析（纯函数）
 │   │   ├── Sampler.java             # 聚合快照、存储/负载
+│   │   ├── AppUsageCollector.java   # 应用占用：dumpsys CPU/内存 + UsageStats + TrafficStats
 │   │   ├── MonitorService.java      # 前台服务、定时采样、落库、告警、通知
 │   │   └── BootReceiver.java        # 开机自启
 │   ├── data/
-│   │   ├── DbHelper.java            # SQLite 表结构（sessions/samples/events）
+│   │   ├── DbHelper.java            # SQLite 表结构（sessions/samples/events/app_samples）
 │   │   └── MetricsStore.java        # 实时环 + 落库 + 聚合查询 + 导出游标
 │   ├── overlay/
 │   │   ├── OverlayView.java         # 三种 HUD 自绘 + 拖动/点击手势
@@ -135,10 +147,10 @@ carperf/
 │   │   ├── HistoryPanel.java        # 历史趋势/会话/事件/导出
 │   │   └── SettingsPanel.java       # 设置/预览/权限/诊断
 │   ├── widget/                      # RingGaugeView / TrendChartView / CoreBarsView / SegmentedControl
-│   ├── model/                       # MetricSnapshot / SeriesPoint / RangeStats / SessionInfo / EventInfo
+│   ├── model/                       # MetricSnapshot / SeriesPoint / RangeStats / SessionInfo / EventInfo / AppSample / AppUsageInfo
 │   └── util/                        # Prefs / Formatters / CsvExporter / SystemInfo / ProcFiles
 ├── app/src/main/res/                # 布局、矢量图标、玻璃/胶囊/分段控件 drawable、Material3 主题
-└── app/src/test/java/               # 13 个纯逻辑单元测试
+└── app/src/test/java/               # 18 个纯逻辑单元测试
 ```
 
 ### 数据流
@@ -155,6 +167,7 @@ Activity 打开历史 → 后台线程执行聚合 SQL → 主线程更新图表
 - `sessions(id, start_ts, end_ts, label, interval_ms)`
 - `samples(id, session_id, ts, cpu_pct, cpu_freq_mhz, cpu_temp, mem_pct, mem_avail_mb, swap_pct, batt_pct, batt_temp, batt_mv, batt_status, gpu_pct, gpu_freq_mhz, net_rx_bps, net_tx_bps, storage_pct, load1, extra)`，索引 `(ts)` 与 `(session_id, ts)`
 - `events(id, ts, session_id, type, level, message)`
+- `app_samples(id, session_id, ts, pkg, label, cpu_pct, mem_mb, fg_sec, rx_bytes, tx_bytes)`，索引 `(ts)` 与 `(session_id, ts)`；数据库版本 v2（旧版自动升级，不丢历史）
 - 路径：`/data/data/com.carperf.monitor/databases/carperf.db`（WAL 模式）
 - 导出目录：Android 9 为 `/sdcard/CarPerf/exports/`；Android 10+ 为应用专属外部目录。
 
@@ -174,8 +187,8 @@ gradle assembleDebug testDebugUnitTest
 `-Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=18080 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=18080`
 
 已在当前环境完成：
-- `assembleDebug` / `assembleRelease` 构建成功，APK 已生成（release 精简版 2.3 MB，组件类名、签名与权限经 `aapt2 dump badging`、`apksigner verify`、`dexdump` 核对）。
-- `testDebugUnitTest` 13 项全部通过（CPU 解析/占用、meminfo、温度归一化、GPU 归一化、电池解析、loadavg、格式化、CSV 转义）。
+- `assembleDebug` / `assembleRelease` 构建成功，APK 已生成（release 精简版约 2.4 MB，组件类名、签名与权限经 `aapt2 dump badging`、`apksigner verify`、`dexdump` 核对）。
+- `testDebugUnitTest` 18 项全部通过（CPU 解析/占用、meminfo、温度归一化、GPU 归一化、电池解析、loadavg、格式化、CSV 转义、应用占用 dumpsys 解析）。
 - `lintDebug` 通过（无 error，仅中文硬编码、小字号、未使用资源等 warning）。
 
 > 当前环境无 Android 模拟器/车机，**尚未做真机运行验证**。装机后请优先确认：悬浮窗权限是否可授予、设置页诊断里的温度/GPU 节点是否可读、开机自启是否被车机 ROM 拦截。
@@ -183,7 +196,9 @@ gradle assembleDebug testDebugUnitTest
 ---
 
 ## 七、已知限制与可选增强
-- **系统级 FPS / 每应用 CPU 占用**：Android 9 第三方应用无法读取（`/proc` 隐藏、`dumpsys` 需 shell 权限、ActivityManager 仅返回自身），故未伪造数据。后续如需，可增加可选「Root / Shizuku 增强模式」。
+- **系统级 FPS**：Android 9 第三方应用无法获取，故未伪造数据。
+- **应用占用**：CPU / 内存依赖 `dumpsys`，需 ADB 授予 `android.permission.DUMP`；前台时长需 `appops GET_USAGE_STATS`。若车机 ROM 禁止第三方执行 `dumpsys` 或权限被回收，会自动降级为仅显示前台时长/流量，不崩溃、不影响整机采样。
+- **应用占用历史数据**：仅在新版本录制时写入（每 5 秒一次）；升级前录制的旧会话没有应用明细，但整机统计仍保留。
 - **GPU 负载**：仅在内核开放 KGSL/devfreq 节点时可用，否则显示 `N/A`。
 - **温度**：不同厂商 thermal zone 命名与数量差异大；当前取 CPU/SoC 类节点最高值，诊断页可看到全部节点。
 - **车机无电池**：电量/电压/电池温度显示 `--`，不影响其余指标。

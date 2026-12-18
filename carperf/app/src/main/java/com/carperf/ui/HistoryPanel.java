@@ -13,10 +13,12 @@ import android.widget.TextView;
 
 import com.carperf.R;
 import com.carperf.data.MetricsStore;
+import com.carperf.model.AppUsageInfo;
 import com.carperf.model.EventInfo;
 import com.carperf.model.RangeStats;
 import com.carperf.model.SeriesPoint;
 import com.carperf.model.SessionInfo;
+import com.carperf.monitor.AppUsageCollector;
 import com.carperf.util.Formatters;
 import com.carperf.util.Prefs;
 import com.carperf.widget.SegmentedControl;
@@ -58,10 +60,15 @@ public class HistoryPanel {
     private final TextView tvStatAvgCpu;
     private final TextView tvStatPeakCpu;
     private final TextView tvStatAvgMem;
+    private final TextView tvStatPeakMem;
     private final TextView tvStatMaxTemp;
     private final TextView tvStatSamples;
     private final TextView tvChartRange;
     private final TrendChartView chart;
+    private final TextView tvAppsMeta;
+    private final TextView tvAppsNote;
+    private final LinearLayout appsContainer;
+    private final TextView tvAppsEmpty;
     private final TextView tvEventsCount;
     private final LinearLayout eventsContainer;
     private final TextView tvEventsEmpty;
@@ -102,10 +109,15 @@ public class HistoryPanel {
         tvStatAvgCpu = root.findViewById(R.id.tv_stat_avg_cpu);
         tvStatPeakCpu = root.findViewById(R.id.tv_stat_peak_cpu);
         tvStatAvgMem = root.findViewById(R.id.tv_stat_avg_mem);
+        tvStatPeakMem = root.findViewById(R.id.tv_stat_peak_mem);
         tvStatMaxTemp = root.findViewById(R.id.tv_stat_max_temp);
         tvStatSamples = root.findViewById(R.id.tv_stat_samples);
         tvChartRange = root.findViewById(R.id.tv_chart_range);
         chart = root.findViewById(R.id.chart_history);
+        tvAppsMeta = root.findViewById(R.id.tv_apps_meta);
+        tvAppsNote = root.findViewById(R.id.tv_apps_note);
+        appsContainer = root.findViewById(R.id.apps_container);
+        tvAppsEmpty = root.findViewById(R.id.tv_apps_empty);
         tvEventsCount = root.findViewById(R.id.tv_events_count);
         eventsContainer = root.findViewById(R.id.events_container);
         tvEventsEmpty = root.findViewById(R.id.tv_events_empty);
@@ -184,19 +196,20 @@ public class HistoryPanel {
             MetricsStore store = MetricsStore.get(ctx);
             List<SeriesPoint> pts = store.querySeries(start, end, MAX_CHART_POINTS);
             RangeStats stats = store.queryStats(start, end);
+            List<AppUsageInfo> apps = store.queryAppUsage(start, end, 12);
             List<EventInfo> events = store.queryEvents(start, end, 12);
             List<SessionInfo> sessions = store.querySessions();
             mainHandler.post(() -> {
                 if (destroyed || !visible || gen != generation) {
                     return;
                 }
-                bind(pts, stats, events, sessions, start, end);
+                bind(pts, stats, apps, events, sessions, start, end);
             });
         });
     }
 
-    private void bind(List<SeriesPoint> pts, RangeStats stats, List<EventInfo> events,
-                      List<SessionInfo> sessions, long start, long end) {
+    private void bind(List<SeriesPoint> pts, RangeStats stats, List<AppUsageInfo> apps,
+                      List<EventInfo> events, List<SessionInfo> sessions, long start, long end) {
         currentStart = start;
         currentEnd = end;
         currentCount = stats.count;
@@ -207,6 +220,7 @@ public class HistoryPanel {
         tvStatAvgCpu.setText(Formatters.pct(stats.avgCpu));
         tvStatPeakCpu.setText(Formatters.pct(stats.maxCpu));
         tvStatAvgMem.setText(Formatters.pct(stats.avgMem));
+        tvStatPeakMem.setText(Formatters.pct(stats.maxMem));
         tvStatMaxTemp.setText(Formatters.temp(stats.maxTemp));
         tvStatSamples.setText(stats.count > 0 ? String.format(Locale.US, "%,d", stats.count) : "--");
 
@@ -235,7 +249,127 @@ public class HistoryPanel {
             }
         }
         bindSessionChips(sessions);
+        bindApps(apps, stats.count);
         bindEvents(events, span);
+    }
+
+    private void bindApps(List<AppUsageInfo> apps, long sampleCount) {
+        appsContainer.removeAllViews();
+        boolean usage = AppUsageCollector.hasUsageAccess(ctx);
+        boolean dump = AppUsageCollector.hasDumpPermission(ctx);
+        tvAppsMeta.setText("每 5 秒采样");
+
+        String note;
+        if (!usage && !dump) {
+            note = "尚未授权应用占用：在「设置 → ADB 快速授权」执行命令后可统计各应用 CPU / 内存 / 前台时长。";
+        } else if (!dump) {
+            note = "已授权前台时长 / 流量；各应用 CPU / 内存需再执行 DUMP 授权命令（见「设置 → ADB 快速授权」）。";
+        } else if (!usage) {
+            note = "已授权 CPU / 内存；前台时长需再执行 GET_USAGE_STATS 授权命令（见「设置 → ADB 快速授权」）。";
+        } else {
+            note = "CPU 为整机占比，内存为 PSS；以下为当前时间范围内的均值 / 峰值。";
+        }
+        tvAppsNote.setText(note);
+        tvAppsNote.setVisibility(View.VISIBLE);
+
+        if (apps == null || apps.isEmpty()) {
+            if (sampleCount <= 0) {
+                tvAppsEmpty.setText("当前时间范围没有采样数据。");
+            } else if (!usage && !dump) {
+                tvAppsEmpty.setText("暂无应用占用数据：执行「设置 → ADB 快速授权」中的命令后重新录制即可。");
+            } else {
+                tvAppsEmpty.setText("当前时间范围没有应用占用数据；应用占用仅在录制时每 5 秒采集一次。");
+            }
+            tvAppsEmpty.setVisibility(View.VISIBLE);
+            return;
+        }
+        tvAppsEmpty.setVisibility(View.GONE);
+        int rank = 1;
+        for (AppUsageInfo app : apps) {
+            appsContainer.addView(buildAppRow(app, rank++));
+        }
+    }
+
+    private View buildAppRow(AppUsageInfo app, int rank) {
+        LinearLayout box = new LinearLayout(ctx);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(0, dp(6), 0, dp(6));
+
+        LinearLayout top = new LinearLayout(ctx);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView idx = new TextView(ctx);
+        idx.setText(String.valueOf(rank));
+        idx.setTextSize(11f);
+        idx.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        idx.setTextColor(ctx.getColor(rank <= 3 ? R.color.cyan_bright : R.color.text_mute));
+        top.addView(idx, new LinearLayout.LayoutParams(dp(20), ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView name = new TextView(ctx);
+        name.setText(app.label != null && !app.label.isEmpty() ? app.label : app.pkg);
+        name.setTextSize(12.5f);
+        name.setSingleLine(true);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setTextColor(ctx.getColor(R.color.text));
+        top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView pkg = new TextView(ctx);
+        pkg.setText(app.pkg);
+        pkg.setTextSize(9.5f);
+        pkg.setSingleLine(true);
+        pkg.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        pkg.setTextColor(ctx.getColor(R.color.text_mute));
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        plp.setMarginStart(dp(8));
+        top.addView(pkg, plp);
+
+        box.addView(top);
+
+        StringBuilder sb = new StringBuilder();
+        if (app.maxCpu >= 0f) {
+            appendPart(sb, "CPU 均 " + fmtPct(app.avgCpu) + " / 峰 " + fmtPct(app.maxCpu));
+        }
+        if (app.maxMem >= 0f) {
+            appendPart(sb, "内存 均 " + Math.round(Math.max(0f, app.avgMem)) + "MB / 峰 "
+                    + Math.round(Math.max(0f, app.maxMem)) + "MB");
+        }
+        if (app.fgSec >= 0.5f) {
+            appendPart(sb, "前台 " + Formatters.durationShort((long) (app.fgSec * 1000f)));
+        }
+        if (app.rxBytes > 0 || app.txBytes > 0) {
+            appendPart(sb, "流量 ↓" + Formatters.fileSize(Math.max(0, app.rxBytes))
+                    + " ↑" + Formatters.fileSize(Math.max(0, app.txBytes)));
+        }
+        TextView metrics = new TextView(ctx);
+        metrics.setText(sb.length() > 0 ? sb.toString() : "无可用指标");
+        metrics.setTextSize(10.5f);
+        metrics.setTextColor(ctx.getColor(R.color.text_dim));
+        metrics.setLineSpacing(dp(2), 1f);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mlp.setMarginStart(dp(20));
+        mlp.topMargin = dp(2);
+        box.addView(metrics, mlp);
+        return box;
+    }
+
+    private static void appendPart(StringBuilder sb, String part) {
+        if (sb.length() > 0) {
+            sb.append("  ·  ");
+        }
+        sb.append(part);
+    }
+
+    private static String fmtPct(float v) {
+        if (v < 0f) {
+            return "--";
+        }
+        if (v >= 10f) {
+            return String.format(Locale.US, "%.0f%%", v);
+        }
+        return String.format(Locale.US, "%.1f%%", v);
     }
 
     private void bindSessionChips(List<SessionInfo> sessions) {

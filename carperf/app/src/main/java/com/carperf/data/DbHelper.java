@@ -4,11 +4,27 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-/** SQLite 存储结构：sessions / samples / events。 */
+/** SQLite 存储结构：sessions / samples / events / app_samples。 */
 public class DbHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "carperf.db";
-    private static final int VERSION = 1;
+    private static final int VERSION = 2;
+    private static final String CREATE_APP_SAMPLES =
+            "CREATE TABLE IF NOT EXISTS app_samples ("
+                    + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                    + "session_id INTEGER NOT NULL,"
+                    + "ts INTEGER NOT NULL,"
+                    + "pkg TEXT NOT NULL,"
+                    + "label TEXT,"
+                    + "cpu_pct REAL,"
+                    + "mem_mb REAL,"
+                    + "fg_sec REAL,"
+                    + "rx_bytes INTEGER,"
+                    + "tx_bytes INTEGER)";
+    private static final String IDX_APP_SAMPLES_TS =
+            "CREATE INDEX IF NOT EXISTS idx_app_samples_ts ON app_samples(ts)";
+    private static final String IDX_APP_SAMPLES_SESSION =
+            "CREATE INDEX IF NOT EXISTS idx_app_samples_session ON app_samples(session_id, ts)";
 
     public DbHelper(Context context) {
         super(context.getApplicationContext(), DB_NAME, null, VERSION);
@@ -54,10 +70,17 @@ public class DbHelper extends SQLiteOpenHelper {
                 + "level INTEGER NOT NULL DEFAULT 1,"
                 + "message TEXT NOT NULL)");
         db.execSQL("CREATE INDEX idx_events_ts ON events(ts)");
+        db.execSQL(CREATE_APP_SAMPLES);
+        db.execSQL(IDX_APP_SAMPLES_TS);
+        db.execSQL(IDX_APP_SAMPLES_SESSION);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // v1，无升级逻辑
+        if (oldVersion < 2) {
+            db.execSQL(CREATE_APP_SAMPLES);
+            db.execSQL(IDX_APP_SAMPLES_TS);
+            db.execSQL(IDX_APP_SAMPLES_SESSION);
+        }
     }
 }

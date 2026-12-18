@@ -15,6 +15,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.Log;
 
@@ -23,12 +24,15 @@ import androidx.core.content.ContextCompat;
 
 import com.carperf.R;
 import com.carperf.data.MetricsStore;
+import com.carperf.model.AppSample;
 import com.carperf.model.MetricSnapshot;
 import com.carperf.overlay.OverlayController;
 import com.carperf.ui.MainActivity;
 import com.carperf.util.Formatters;
 import com.carperf.util.Prefs;
 
+import java.util.List;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -45,8 +49,13 @@ public class MonitorService extends Service {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private ScheduledExecutorService scheduler;
     private ScheduledFuture<?> sampleFuture;
+    private ExecutorService appExecutor;
+    private volatile boolean appCollecting = false;
+    private long lastAppCollectTs = 0;
+    private static final long APP_USAGE_INTERVAL_MS = 5000L;
     private volatile int intervalMs = 1000;
     private Sampler sampler;
+    private AppUsageCollector appCollector;
     private MetricsStore store;
     private Prefs prefs;
     private OverlayController overlay;
@@ -101,6 +110,12 @@ public class MonitorService extends Service {
         prefs = Prefs.get(this);
         store = MetricsStore.get(this);
         sampler = new Sampler(this);
+        appCollector = new AppUsageCollector(this);
+        appExecutor = Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, "carperf-app-usage");
+            t.setDaemon(true);
+            return t;
+        });
         intervalMs = normalizeInterval(prefs.samplingIntervalMs());
         overlay = new OverlayController(this);
 
@@ -157,6 +172,10 @@ public class MonitorService extends Service {
             long id = store.createSession(System.currentTimeMillis(), intervalMs);
             if (id > 0) {
                 currentSessionId = id;
+                lastAppCollectTs = 0;
+                if (appCollector != null) {
+                    appCollector.reset();
+                }
             }
         } else if (!rec && currentSessionId > 0) {
             store.endSession(currentSessionId, System.currentTimeMillis());
@@ -196,6 +215,7 @@ public class MonitorService extends Service {
             long sid = currentSessionId;
             if (sid > 0 && prefs.recording()) {
                 store.recordSampleAsync(sid, s);
+                maybeCollectAppUsage(sid, s);
             }
             checkAlerts(s);
 
@@ -208,6 +228,32 @@ public class MonitorService extends Service {
             }
         } catch (Throwable t) {
             Log.w(TAG, "sample failed", t);
+        }
+    }
+
+    private void maybeCollectAppUsage(long sessionId, MetricSnapshot s) {
+        long elapsed = SystemClock.elapsedRealtime();
+        if (elapsed - lastAppCollectTs < APP_USAGE_INTERVAL_MS || appCollecting) {
+            return;
+        }
+        lastAppCollectTs = elapsed;
+        final int cores = s.coreCount > 0 ? s.coreCount : Runtime.getRuntime().availableProcessors();
+        appCollecting = true;
+        try {
+            appExecutor.execute(() -> {
+                try {
+                    long now = System.currentTimeMillis();
+                    List<AppSample> apps = appCollector.collect(now, cores);
+                    if (apps != null && !apps.isEmpty()) {
+                        store.recordAppUsageAsync(sessionId, now, apps);
+                    }
+                } catch (Throwable ignored) {
+                } finally {
+                    appCollecting = false;
+                }
+            });
+        } catch (Throwable t) {
+            appCollecting = false;
         }
     }
 
@@ -324,6 +370,9 @@ public class MonitorService extends Service {
         }
         if (scheduler != null) {
             scheduler.shutdownNow();
+        }
+        if (appExecutor != null) {
+            appExecutor.shutdownNow();
         }
         if (currentSessionId > 0) {
             store.endSession(currentSessionId, System.currentTimeMillis());

@@ -6,6 +6,7 @@ import android.os.Build;
 import android.util.DisplayMetrics;
 
 import com.carperf.data.MetricsStore;
+import com.carperf.monitor.AppUsageCollector;
 import com.carperf.monitor.GpuReader;
 import com.carperf.monitor.MemReader;
 import com.carperf.monitor.ThermalReader;
@@ -54,7 +55,7 @@ public final class SystemInfo {
         try {
             return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
         } catch (PackageManager.NameNotFoundException e) {
-            return "1.0.0";
+            return "1.1.0";
         }
     }
 
@@ -84,7 +85,11 @@ public final class SystemInfo {
         sb.append("采样间隔: ").append(p.samplingIntervalMs()).append(" ms\n");
         sb.append("保留时长: ").append(p.retentionDays()).append(" 天\n");
         sb.append("告警阈值: 温度 ").append(Math.round(p.tempThreshold())).append("°C / 内存 ")
-                .append(Math.round(p.memThreshold())).append("%");
+                .append(Math.round(p.memThreshold())).append("%\n");
+        sb.append("应用占用权限: 使用情况访问 ")
+                .append(AppUsageCollector.hasUsageAccess(context) ? "已授权" : "未授权")
+                .append(" · DUMP ")
+                .append(AppUsageCollector.hasDumpPermission(context) ? "已授权" : "未授权");
         return sb.toString();
     }
 }

@@ -446,6 +446,8 @@ public class SettingsPanel {
         return "adb shell appops set " + pkg + " SYSTEM_ALERT_WINDOW allow\n"
                 + "adb shell pm grant " + pkg + " android.permission.WRITE_EXTERNAL_STORAGE\n"
                 + "adb shell dumpsys deviceidle whitelist +" + pkg + "\n"
+                + "adb shell appops set " + pkg + " GET_USAGE_STATS allow\n"
+                + "adb shell pm grant " + pkg + " android.permission.DUMP\n"
                 + "adb shell am start -n " + pkg + "/.ui.MainActivity";
     }
 
