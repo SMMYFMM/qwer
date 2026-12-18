@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path
+        name="public_export"
+        path="CarPerf/" />
+    <external-files-path
+        name="app_export"
+        path="exports/" />
+</paths>

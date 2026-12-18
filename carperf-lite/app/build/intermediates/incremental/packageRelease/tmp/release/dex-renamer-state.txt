@@ -1,0 +1,4 @@
+#Fri Dec 18 20:31:56 CST 2026
+base.0=/workspace/carperf-lite/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+renamed.0=classes.dex
+path.0=classes.dex

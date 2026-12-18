@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amber">#FFB454</color>
+    <color name="bg">#070B10</color>
+    <color name="bg_rail">#090E15</color>
+    <color name="cyan">#2DE2C4</color>
+    <color name="cyan_bright">#5CF5DE</color>
+    <color name="cyan_dark">#05201C</color>
+    <color name="danger">#FF5E6C</color>
+    <color name="green">#3DDC84</color>
+    <color name="ic_launcher_background">#0D141D</color>
+    <color name="stroke_faint">#12FFFFFF</color>
+    <color name="stroke_soft">#1FFFFFFF</color>
+    <color name="surface">#111923</color>
+    <color name="surface_soft">#0E151E</color>
+    <color name="text">#F1F6FB</color>
+    <color name="text_dim">#93A3B5</color>
+    <color name="text_mute">#5E6C7D</color>
+    <color name="violet">#8C7BFF</color>
+    <string name="app_name">CarPerf 悬浮窗</string>
+    <style name="PillButton">
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="Text.CardTitle" parent="">
+        <item name="android:textColor">@color/text_dim</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+    <style name="Text.SectionLabel" parent="">
+        <item name="android:textColor">@color/text_mute</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.18</item>
+    </style>
+    <style name="Text.SettingDesc" parent="">
+        <item name="android:textColor">@color/text_mute</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+    <style name="Text.SettingTitle" parent="">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Theme.CarPerf" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/cyan</item>
+        <item name="colorOnPrimary">@color/cyan_dark</item>
+        <item name="colorPrimaryContainer">#123B35</item>
+        <item name="colorOnPrimaryContainer">@color/cyan_bright</item>
+        <item name="colorSecondary">@color/violet</item>
+        <item name="colorOnSecondary">#0D0A24</item>
+        <item name="colorSurface">@color/bg</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorOnSurfaceVariant">@color/text_dim</item>
+        <item name="colorOutline">#33414F</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_dim</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+</resources>
