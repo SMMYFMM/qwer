@@ -1,0 +1,85 @@
+=== 首次解码错误现场 @ 第 140 秒 ===
+--- 错误关键词命中行（最多30条）---
+22012:12-19 18:49:03.539  2654  5792 E cedarc  : <H264CheckNewFrame:1954>: [40;31mhere1: the first slice of the frame is not 0[0m
+--- 首次错误前后各40行上下文 ---
+12-19 18:49:03.447  2496  9880 V audio_hw_primary: out_get_format: 0x1
+12-19 18:49:03.447  2496  9880 V audio_hw_primary: out_get_channels: 0x3
+12-19 18:49:03.448  2496  9880 V audio_hw_primary: out_write
+12-19 18:49:03.449  1974  9829 D EvsSampleDriver: read_frame get_tick_count -1913953575, startTick -1913953615  fps = 25.000000 
+12-19 18:49:03.449  1974  9829 D EvsSampleDriver: v4l2Video mReadBufferInfo.index:0, nplanes:1, tv_sec:219, tv_usec:879118
+12-19 18:49:03.450  2496  9880 V audio_hw_primary: out_get_format: 0x1
+12-19 18:49:03.450  2496  9880 V audio_hw_primary: out_get_channels: 0x3
+12-19 18:49:03.450  2496  9880 V audio_hw_primary: out_write
+12-19 18:49:03.453  1974  9829 D EvsSampleDriver: Delivered 0xab932230 as id 0
+12-19 18:49:03.453  1974  9829 D EvsSampleDriver: VideoCapture thread	  collectFrames  one frame
+12-19 18:49:03.453  1974  9829 D EvsSampleDriver: VideoCapture thread    collectFrames  st
+12-19 18:49:03.453  1974  9829 D EvsSampleDriver: checkStable m_stable_value:1
+12-19 18:49:03.470  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.470  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame ok  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.470  1973  1973 W EvsManager: VirtualCamera::doneWithFrame  mHalCamera->doneWithFrame  ok mStreamState:1  VirtualCamera:0xae1255e8
+12-19 18:49:03.471  1974  1974 W EvsSampleDriver: EvsV4lCamera::doneWithFrame  mFramesInUse:0  mFramesAllowed:2
+12-19 18:49:03.489  1974  9829 D EvsSampleDriver: read_frame get_tick_count -1913953535, startTick -1913953575  fps = 25.000000 
+12-19 18:49:03.489  1974  9829 D EvsSampleDriver: v4l2Video mReadBufferInfo.index:1, nplanes:1, tv_sec:219, tv_usec:919120
+12-19 18:49:03.491  2496  9880 V audio_hw_primary: out_get_format: 0x1
+12-19 18:49:03.491  2496  9880 V audio_hw_primary: out_get_channels: 0x3
+12-19 18:49:03.491  2496  9880 V audio_hw_primary: out_write
+12-19 18:49:03.492  1974  9829 D EvsSampleDriver: Delivered 0xab9322a0 as id 0
+12-19 18:49:03.492  1974  9829 D EvsSampleDriver: VideoCapture thread	  collectFrames  one frame
+12-19 18:49:03.492  1974  9829 D EvsSampleDriver: VideoCapture thread    collectFrames  st
+12-19 18:49:03.494  1974  9829 D EvsSampleDriver: checkStable iTemp:1  m_stable_value:1
+12-19 18:49:03.494  1974  9829 D EvsSampleDriver: checkStable m_stable_value:1
+12-19 18:49:03.508  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.509  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame ok  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.509  1973  1973 W EvsManager: VirtualCamera::doneWithFrame  mHalCamera->doneWithFrame  ok mStreamState:1  VirtualCamera:0xae1255e8
+12-19 18:49:03.509  1974  1974 W EvsSampleDriver: EvsV4lCamera::doneWithFrame  mFramesInUse:0  mFramesAllowed:2
+12-19 18:49:03.520  2654  5792 I chatty  : uid=1046(mediacodec) decode identical 4 lines
+12-19 18:49:03.529  1974  9829 D EvsSampleDriver: read_frame get_tick_count -1913953495, startTick -1913953535  fps = 25.000000 
+12-19 18:49:03.529  1974  9829 D EvsSampleDriver: v4l2Video mReadBufferInfo.index:2, nplanes:1, tv_sec:219, tv_usec:959115
+12-19 18:49:03.532  2496  9880 V audio_hw_primary: out_get_format: 0x1
+12-19 18:49:03.532  2496  9880 V audio_hw_primary: out_get_channels: 0x3
+12-19 18:49:03.532  2496  9880 V audio_hw_primary: out_write
+12-19 18:49:03.532  1974  9829 D EvsSampleDriver: Delivered 0xab932310 as id 0
+12-19 18:49:03.532  1974  9829 D EvsSampleDriver: VideoCapture thread	  collectFrames  one frame
+12-19 18:49:03.532  1974  9829 D EvsSampleDriver: VideoCapture thread    collectFrames  st
+12-19 18:49:03.532  1974  9829 D EvsSampleDriver: checkStable m_stable_value:1
+12-19 18:49:03.539  2654  5792 E cedarc  : <H264CheckNewFrame:1954>: [40;31mhere1: the first slice of the frame is not 0[0m
+12-19 18:49:03.555  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.555  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame ok  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.556  1973  1973 W EvsManager: VirtualCamera::doneWithFrame  mHalCamera->doneWithFrame  ok mStreamState:1  VirtualCamera:0xae1255e8
+12-19 18:49:03.556  1974  1974 W EvsSampleDriver: EvsV4lCamera::doneWithFrame  mFramesInUse:0  mFramesAllowed:2
+12-19 18:49:03.569  1974  9829 D EvsSampleDriver: read_frame get_tick_count -1913953455, startTick -1913953495  fps = 25.000000 
+12-19 18:49:03.570  1974  9829 D EvsSampleDriver: v4l2Video mReadBufferInfo.index:3, nplanes:1, tv_sec:219, tv_usec:999123
+12-19 18:49:03.573  1974  9829 D EvsSampleDriver: Delivered 0xab932380 as id 0
+12-19 18:49:03.573  1974  9829 D EvsSampleDriver: VideoCapture thread	  collectFrames  one frame
+12-19 18:49:03.573  1974  9829 D EvsSampleDriver: VideoCapture thread    collectFrames  st
+12-19 18:49:03.573  1974  9829 D EvsSampleDriver: checkStable m_stable_value:1
+12-19 18:49:03.576  2496  9880 V audio_hw_primary: out_get_format: 0x1
+12-19 18:49:03.576  2496  9880 V audio_hw_primary: out_get_channels: 0x3
+12-19 18:49:03.576  2496  9880 V audio_hw_primary: out_write
+12-19 18:49:03.587  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.587  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame ok  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.588  1973  1973 W EvsManager: VirtualCamera::doneWithFrame  mHalCamera->doneWithFrame  ok mStreamState:1  VirtualCamera:0xae1255e8
+12-19 18:49:03.588  1974  1974 W EvsSampleDriver: EvsV4lCamera::doneWithFrame  mFramesInUse:0  mFramesAllowed:2
+12-19 18:49:03.597  2654  5792 I chatty  : uid=1046(mediacodec) decode identical 1 line
+12-19 18:49:03.600  5394  5729 D ECSDK   : [ECSDK][SDK][DEBUG][2467830128][18:49:03.600][C2PService]heartBeatLoop ING
+12-19 18:49:03.609  1974  9829 D EvsSampleDriver: read_frame get_tick_count -1913953415, startTick -1913953455  fps = 25.000000 
+12-19 18:49:03.609  1974  9829 D EvsSampleDriver: v4l2Video mReadBufferInfo.index:4, nplanes:1, tv_sec:220, tv_usec:39114
+12-19 18:49:03.612  1974  9829 D EvsSampleDriver: Delivered 0xab9323f0 as id 0
+12-19 18:49:03.612  1974  9829 D EvsSampleDriver: VideoCapture thread	  collectFrames  one frame
+12-19 18:49:03.612  1974  9829 D EvsSampleDriver: VideoCapture thread    collectFrames  st
+12-19 18:49:03.614  1974  9829 D EvsSampleDriver: checkStable iTemp:1  m_stable_value:1
+12-19 18:49:03.614  1974  9829 D EvsSampleDriver: checkStable m_stable_value:1
+12-19 18:49:03.618  5540  5543 D ECSDK   : [ECSDK][MUX][DEBUG][2528606576][18:49:03.618]reap_dead_devices
+12-19 18:49:03.618  2496  9880 V audio_hw_primary: out_get_format: 0x1
+12-19 18:49:03.619  5540  5543 D ECSDK   : [ECSDK][MUX][DEBUG][2528606576][18:49:03.618]reap_dead_devices end
+12-19 18:49:03.619  2496  9880 V audio_hw_primary: out_get_channels: 0x3
+12-19 18:49:03.619  2496  9880 V audio_hw_primary: out_write
+12-19 18:49:03.628  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.629  1973  1973 W EvsManager: HalCamera::doneWithFrame mHwCamera->doneWithFrame ok  mFrames(i:0 refCount:0) bufferId:0
+12-19 18:49:03.629  1973  1973 W EvsManager: VirtualCamera::doneWithFrame  mHalCamera->doneWithFrame  ok mStreamState:1  VirtualCamera:0xae1255e8
+12-19 18:49:03.629  1974  1974 W EvsSampleDriver: EvsV4lCamera::doneWithFrame  mFramesInUse:0  mFramesAllowed:2
+12-19 18:49:03.638  2654  5792 I chatty  : uid=1046(mediacodec) decode identical 3 lines
+12-19 18:49:03.650  1974  9829 D EvsSampleDriver: read_frame get_tick_count -1913953374, startTick -1913953415  fps = 24.390244 
+12-19 18:49:03.650  1974  9829 D EvsSampleDriver: v4l2Video mReadBufferInfo.index:5, nplanes:1, tv_sec:220, tv_usec:79123
+12-19 18:49:03.653  1974  9829 D EvsSampleDriver: Delivered 0xab932460 as id 0
+12-19 18:49:03.653  1974  9829 D EvsSampleDriver: VideoCapture thread	  collectFrames  one frame
