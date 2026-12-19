@@ -63,10 +63,6 @@ dev_addr() { adb devices 2>/dev/null | awk '/:555[5-7].*device$/{print $1; exit}
 ensure_conn() {
   ADDR=$(dev_addr)
   if [ -n "$ADDR" ]; then return 0; fi
-  adb connect "${1:-10.40.72.188:5555}" >/dev/null 2>&1
-  sleep 1
-  ADDR=$(dev_addr)
-  if [ -n "$ADDR" ]; then return 0; fi
   if [ -t 0 ] && [ -f "$DIR/局域网扫描连接.sh" ]; then
     bash "$DIR/局域网扫描连接.sh" || true
     ADDR=$(dev_addr)
@@ -274,7 +270,9 @@ auto_flow() {
 
   while :; do
     ITER=$((ITER + 1))
-    adb devices 2>/dev/null | grep -q 'device$' || adb connect "${ADDR:-10.40.72.188:5555}" >/dev/null 2>&1
+    if ! adb devices 2>/dev/null | grep -q 'device$'; then
+      [ -n "${ADDR:-}" ] && adb connect "$ADDR" >/dev/null 2>&1
+    fi
 
     ST=$(state_raw)
     STATUS=$(getv "$ST" STATUS)
@@ -430,15 +428,8 @@ conn_check() {
   A=$(dev_addr)
   if [ -n "$A" ]; then
     ok "已连接: $A"
-  else
-    warn "没有 :5555 设备，尝试连接默认地址..."
-    adb connect 10.40.72.188:5555 >/dev/null 2>&1
-    sleep 1
-    A=$(dev_addr)
-  fi
-
-  if [ -z "$A" ] && [ -t 0 ] && [ -f "$DIR/局域网扫描连接.sh" ]; then
-    warn "默认地址未连上，开始扫描当前网络..."
+  elif [ -t 0 ] && [ -f "$DIR/局域网扫描连接.sh" ]; then
+    warn "未连接，开始扫描当前网络..."
     bash "$DIR/局域网扫描连接.sh" || true
     A=$(dev_addr)
   fi

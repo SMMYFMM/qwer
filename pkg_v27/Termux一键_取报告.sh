@@ -41,12 +41,6 @@ if ! command -v adb >/dev/null 2>&1; then
 fi
 
 ADDR=$(dev_addr)
-if [ -z "$ADDR" ]; then
-  warn "未发现已连接设备，尝试 10.40.72.188:5555 ..."
-  adb connect 10.40.72.188:5555 >/dev/null 2>&1
-  sleep 1
-  ADDR=$(dev_addr)
-fi
 if [ -z "$ADDR" ] && [ -t 0 ] && [ -f "$DIR/局域网扫描连接.sh" ]; then
   warn "未连接车机，开始扫描当前网络..."
   bash "$DIR/局域网扫描连接.sh" || true

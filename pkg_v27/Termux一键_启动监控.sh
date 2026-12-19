@@ -49,14 +49,8 @@ fi
 dev_addr() { adb devices 2>/dev/null | awk '/:555[5-7].*device$/{print $1; exit}'; }
 ADDR=$(dev_addr)
 if [ -z "$ADDR" ]; then
-  warn "未发现已连接的无线调试设备，尝试 10.40.72.188:5555 ..."
-  adb connect 10.40.72.188:5555 >/dev/null 2>&1
-  sleep 1
-  ADDR=$(dev_addr)
-fi
-if [ -z "$ADDR" ]; then
   if [ -t 0 ] && [ -f "$DIR/局域网扫描连接.sh" ]; then
-    warn "默认地址未连上，开始扫描当前网络..."
+    warn "未连接车机，开始扫描当前网络..."
     bash "$DIR/局域网扫描连接.sh" || true
     ADDR=$(dev_addr)
   fi
