@@ -1,9 +1,10 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # ============================================================
-# 局域网扫描并连接车机  v1.0
+# 局域网扫描并连接车机  v1.1
 #
 # 适用：手机开热点、车机开热点、同一 WiFi、WLAN 直连都可以。
-# 自动识别本机所在的 /24 网段，并发 ping + ARP 找存活设备，
+# 自动识别本机当前的 /24 网段（重启后热点网段变化也能自适应），
+# 并发 ping + ARP 找存活设备，
 # 再检测 5555 端口（adb 无线调试），列出候选 IP 让用户选择。
 # 只发现 1 台设备时：直接回车即可连接。
 #
@@ -127,6 +128,30 @@ detect_ifaces() {
     [ -n "$ip" ] && echo "wlan0 $ip"
     [ -n "$gw" ] && echo "gw $gw"
     return 0
+  fi
+
+  # /proc/net/fib_trie 兜底：手机开热点时也能拿到本机 IP
+  local FIB_FILE="${FIB_FILE:-/proc/net/fib_trie}"
+  if [ -r "$FIB_FILE" ]; then
+    local ips
+    ips=$(awk '
+      /^[[:space:]]*\|-- [0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/ { ip=$2 }
+      /\/32 host LOCAL/ && ip != "" { print ip; ip="" }
+    ' "$FIB_FILE" 2>/dev/null | grep -v '^127\.' | sort -u)
+    if [ -n "$ips" ]; then
+      printf '%s\n' "$ips" | while read -r ip; do echo "net $ip"; done
+      return 0
+    fi
+  fi
+
+  # hostname -I 兜底
+  if command -v hostname >/dev/null 2>&1; then
+    local ips2
+    ips2=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | grep -v '^127\.' | sort -u)
+    if [ -n "$ips2" ]; then
+      printf '%s\n' "$ips2" | while read -r ip; do echo "net $ip"; done
+      return 0
+    fi
   fi
 
   local p g
