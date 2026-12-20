@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+import sys, pathlib, re
+base = pathlib.Path('/workspace/test_v31/car/decode_mon')
+args = sys.argv[1:]
+if not args: sys.exit(1)
+cmd = args[0]
+if cmd == 'devices':
+    print('List of devices attached')
+    print('10.0.0.5:5555\tdevice')
+    sys.exit(0)
+if cmd == 'shell':
+    sh = ' '.join(args[1:])
+    if 'cat /sdcard/decode_mon/state.txt' in sh:
+        print('STATUS=RUNNING\nPID=1234')
+        sys.exit(0)
+    m = re.search(r"date '\+%m-%d %H:%M:%S'", sh)
+    if m:
+        # 每次调用时间递增 1 秒
+        base.mkdir(parents=True, exist_ok=True)
+        cnt = base / 'date_counter'
+        n = int(cnt.read_text()) if cnt.exists() else 0
+        n += 1
+        cnt.write_text(str(n))
+        print(f'12-20 10:00:{n:02d}')
+        sys.exit(0)
+    m = re.search(r"echo '([^']+)' >> /sdcard/decode_mon/markers.txt", sh)
+    if m:
+        base.mkdir(parents=True, exist_ok=True)
+        with open(base / 'markers.txt', 'a') as f:
+            f.write(m.group(1) + '\n')
+        sys.exit(0)
+    sys.exit(0)
+if cmd == 'connect':
+    sys.exit(0)
+sys.exit(0)
