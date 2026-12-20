@@ -1,0 +1,85 @@
+
+  [36m═══ CarLink / 互联日志诊断 ═══[0m
+  时间: 2026-12-20 15:45:27
+  结果: /workspace/test_carlink/CarLink诊断结果_20261220_154527.txt
+
+===== adb devices =====
+List of devices attached
+10.158.125.100:5555	device
+
+===== 当前前台 Activity =====
+  mCurrentFocus=Window{77afbc9 u0 com.wt.phonelink/com.ucarhu.demo.UCarDemoActivity}
+
+===== 相关进程 =====
+u0_a47        6939  2140 1293240 142788 0 0 S com.wt.phonelink
+root          2637     1    4816   2104 0 0 S eryalinkcore
+
+===== CarLink 包信息 =====
+    versionName=1.2.3
+
+CarLink PIDs: u0_a47        6939  2140 1293240 142788 0 0 S com.wt.phonelink
+root          2637     1    4816   2104 0 0 S eryalinkcore
+eryalinkcore PID: u0_a47        6939  2140 1293240 142788 0 0 S com.wt.phonelink
+root          2637     1    4816   2104 0 0 S eryalinkcore
+
+===== 拉取 logcat -b all -d 到临时文件 =====
+  [32m[OK][0m 原始日志 4 行 / 0.0 MB
+
+===== CarLink PID u0_a47 最近 120 行 =====
+
+===== CarLink PID 6939 最近 120 行 =====
+12-20 15:20:16.334  6939  6939 I CarLink : hello from carlink
+12-20 15:20:16.400  6939  6939 D UCar    : ucar frame
+
+===== CarLink PID 2140 最近 120 行 =====
+
+===== CarLink PID 1293240 最近 120 行 =====
+
+===== CarLink PID 142788 最近 120 行 =====
+
+===== CarLink PID 0 最近 120 行 =====
+
+===== CarLink PID 0 最近 120 行 =====
+
+===== CarLink PID S 最近 120 行 =====
+
+===== CarLink PID com.wt.phonelink 最近 120 行 =====
+
+===== CarLink PID root 最近 120 行 =====
+
+===== CarLink PID 2637 最近 120 行 =====
+12-20 15:17:33.156  2637  2637 I eryalink: core log
+
+===== CarLink PID 1 最近 120 行 =====
+
+===== CarLink PID 4816 最近 120 行 =====
+
+===== CarLink PID 2104 最近 120 行 =====
+
+===== CarLink PID 0 最近 120 行 =====
+
+===== CarLink PID 0 最近 120 行 =====
+
+===== CarLink PID S 最近 120 行 =====
+
+===== CarLink PID eryalinkcore 最近 120 行 =====
+
+===== CarLink 用到的 tag 统计（前 40）=====
+      1 eryalink:
+      1 UCar
+      1 CarLink
+
+===== eryalinkcore PID u0_a47        6939  2140 1293240 142788 0 0 S com.wt.phonelink
+root          2637     1    4816   2104 0 0 S eryalinkcore 最近 100 行 =====
+
+===== eryalinkcore 用到的 tag 统计（前 20）=====
+
+===== 关键词匹配日志（最近 150 行）=====
+12-20 15:20:16.334  6939  6939 I CarLink : hello from carlink
+12-20 15:20:16.400  6939  6939 D UCar    : ucar frame
+12-20 15:17:33.156  2637  2637 I eryalink: core log
+12-20 15:18:38.425  4069  4069 E Instrumentation: cmp=net.easyconn/.ui.StandMainActivity
+
+===== 诊断完成 =====
+结果文件: /workspace/test_carlink/CarLink诊断结果_20261220_154527.txt
+把这个文件发给对方即可。

@@ -1,0 +1,47 @@
+
+  [36m═══ CarLink / 互联日志诊断 ═══[0m
+  时间: 2026-12-20 15:45:36
+  结果: /workspace/test_carlink/CarLink诊断结果_20261220_154536.txt
+
+===== adb devices =====
+List of devices attached
+10.158.125.100:5555	device
+
+===== 当前前台 Activity =====
+  mCurrentFocus=Window{77afbc9 u0 com.wt.phonelink/com.ucarhu.demo.UCarDemoActivity}
+
+===== 相关进程 =====
+6939
+
+===== CarLink 包信息 =====
+    versionName=1.2.3
+
+CarLink PIDs: 6939
+eryalinkcore PID: 2637
+
+===== 拉取 logcat -b all -d 到临时文件 =====
+  [32m[OK][0m 原始日志 4 行 / 0.0 MB
+
+===== CarLink PID 6939 最近 120 行 =====
+12-20 15:20:16.334  6939  6939 I CarLink : hello from carlink
+12-20 15:20:16.400  6939  6939 D UCar    : ucar frame
+
+===== CarLink 用到的 tag 统计（前 40）=====
+      1 UCar
+      1 CarLink
+
+===== eryalinkcore PID 2637 最近 100 行 =====
+12-20 15:17:33.156  2637  2637 I eryalink: core log
+
+===== eryalinkcore 用到的 tag 统计（前 20）=====
+      1 eryalink:
+
+===== 关键词匹配日志（最近 150 行）=====
+12-20 15:20:16.334  6939  6939 I CarLink : hello from carlink
+12-20 15:20:16.400  6939  6939 D UCar    : ucar frame
+12-20 15:17:33.156  2637  2637 I eryalink: core log
+12-20 15:18:38.425  4069  4069 E Instrumentation: cmp=net.easyconn/.ui.StandMainActivity
+
+===== 诊断完成 =====
+结果文件: /workspace/test_carlink/CarLink诊断结果_20261220_154536.txt
+把这个文件发给对方即可。

@@ -1,0 +1,34 @@
+#!/bin/sh
+case "$1" in
+  devices)
+    echo 'List of devices attached'
+    echo '10.158.125.100:5555	device'
+    ;;
+  shell)
+    cmd="$2"
+    case "$cmd" in
+      *"dumpsys window windows"*)
+        echo '  mCurrentFocus=Window{77afbc9 u0 com.wt.phonelink/com.ucarhu.demo.UCarDemoActivity}'
+        ;;
+      *"ps -A"*"com.wt.phonelink"*)
+        echo '6939'
+        ;;
+      *"ps -A"*"eryalinkcore"*)
+        echo '2637'
+        ;;
+      *"ps -A"*)
+        echo 'u0_a47        6939  2140 1293240 142788 0 0 S com.wt.phonelink'
+        echo 'root          2637     1    4816   2104 0 0 S eryalinkcore'
+        ;;
+      *"dumpsys package com.wt.phonelink"*)
+        echo '    versionName=1.2.3'
+        ;;
+      *"logcat -b all -d"*)
+        echo '12-20 15:20:16.334  6939  6939 I CarLink : hello from carlink'
+        echo '12-20 15:20:16.400  6939  6939 D UCar    : ucar frame'
+        echo '12-20 15:17:33.156  2637  2637 I eryalink: core log'
+        echo '12-20 15:18:38.425  4069  4069 E Instrumentation: cmp=net.easyconn/.ui.StandMainActivity'
+        ;;
+    esac
+    ;;
+esac
