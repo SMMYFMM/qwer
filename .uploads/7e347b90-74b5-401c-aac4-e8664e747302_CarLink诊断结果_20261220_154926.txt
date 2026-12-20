@@ -1,0 +1,352 @@
+
+  [36m═══ CarLink / 互联日志诊断 ═══[0m
+  时间: 2026-12-20 15:49:26
+  结果: /sdcard/1/CarLink诊断结果_20261220_154926.txt
+
+===== adb devices =====
+List of devices attached
+192.168.49.1:5555	device
+
+
+===== 当前前台 Activity =====
+  mCurrentFocus=Window{77afbc9 u0 com.wt.phonelink/com.ucarhu.demo.UCarDemoActivity}
+  mFocusedApp=AppWindowToken{5128970 token=Token{2e1afb3 ActivityRecord{e264922 u0 com.wt.phonelink/com.ucarhu.demo.UCarDemoActivity t1849}}}
+
+===== 相关进程 =====
+root          2637     1    4816   2104 0                   0 S eryalinkcore
+u0_a60        5340  2140  905300 138612 0                   0 S net.easyconn
+u0_a47        6939  2140 1293244 145128 0                   0 S com.wt.phonelink
+
+===== CarLink 包信息 =====
+    codePath=/data/app/com.wt.phonelink-li6SXzLnQV1p2AD6vtbkBA==
+    versionCode=8 minSdk=25 targetSdk=30
+    versionName=1.0.9.x
+
+CarLink PIDs: 6939
+eryalinkcore PID: 2637
+
+===== 拉取 logcat -b all -d 到临时文件 =====
+  [32m[OK][0m 原始日志 75679 行 / 7.5 MB
+
+===== CarLink PID 6939 最近 120 行 =====
+12-20 15:49:18.772  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752959716
+12-20 15:49:18.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:18.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:19.547  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653576 ms)
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: source->sink :session 1 received 'GET_PARAMETER rtsp://localhost/wfd1.0 RTSP/1.0
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: cseq: 72
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: date: Sun, 20 Dec 2026 07:49:20 +0000
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: server: 
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: session: 1804289383
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: 
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: '
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: sink->source,response:
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: RTSP/1.0 200 OK
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: Date: Sun, 20 Dec 2026 07:49:19 +0000
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: User-Agent: none
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: CSeq: 72
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: Content-Type: text/parameters
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: Content-Length: 0
+12-20 15:49:19.597  6939  8321 I WifiDisplaySink: 
+12-20 15:49:19.886  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:19.888  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752959886
+12-20 15:49:20.532  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13300
+12-20 15:49:20.547  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653573 ms)
+12-20 15:49:20.771  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:20.771  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1941, checksum: 85710timestamp(s): 1797752961 (Sun Dec 20 15:49:21 GMT+08:00 2026)
+12-20 15:49:20.771  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:20.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:20.772  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752961717
+12-20 15:49:20.772  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:20.773  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:21.548  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653581 ms)
+12-20 15:49:21.887  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:21.888  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752961887
+12-20 15:49:22.548  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653572 ms)
+12-20 15:49:22.768  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:22.768  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1942, checksum: 85710timestamp(s): 1797752963 (Sun Dec 20 15:49:23 GMT+08:00 2026)
+12-20 15:49:22.768  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:22.769  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:22.769  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752963718
+12-20 15:49:22.769  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:22.770  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:23.548  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653578 ms)
+12-20 15:49:23.887  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:23.890  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752963887
+12-20 15:49:24.548  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653577 ms)
+12-20 15:49:24.778  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:24.778  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1943, checksum: 85710timestamp(s): 1797752965 (Sun Dec 20 15:49:25 GMT+08:00 2026)
+12-20 15:49:24.778  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:24.779  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:24.779  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752965719
+12-20 15:49:24.779  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:24.780  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:25.548  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653579 ms)
+12-20 15:49:25.888  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:25.889  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752965888
+12-20 15:49:26.549  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653572 ms)
+12-20 15:49:26.768  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:26.768  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1944, checksum: 85710timestamp(s): 1797752967 (Sun Dec 20 15:49:27 GMT+08:00 2026)
+12-20 15:49:26.768  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:26.770  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:26.770  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752967719
+12-20 15:49:26.771  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:26.772  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:27.549  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653564 ms)
+12-20 15:49:27.888  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:27.890  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752967889
+12-20 15:49:28.549  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653563 ms)
+12-20 15:49:28.771  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:28.771  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1945, checksum: 85710timestamp(s): 1797752969 (Sun Dec 20 15:49:29 GMT+08:00 2026)
+12-20 15:49:28.771  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:28.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:28.773  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752969720
+12-20 15:49:28.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:28.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:29.550  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653572 ms)
+12-20 15:49:29.889  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:29.891  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752969889
+12-20 15:49:30.550  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653574 ms)
+12-20 15:49:30.771  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:30.771  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1946, checksum: 85710timestamp(s): 1797752971 (Sun Dec 20 15:49:31 GMT+08:00 2026)
+12-20 15:49:30.771  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:30.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:30.772  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752971721
+12-20 15:49:30.772  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:30.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:31.550  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653579 ms)
+12-20 15:49:31.890  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:31.891  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752971890
+12-20 15:49:32.550  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653577 ms)
+12-20 15:49:32.768  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:32.768  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1947, checksum: 85710timestamp(s): 1797752973 (Sun Dec 20 15:49:33 GMT+08:00 2026)
+12-20 15:49:32.768  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:32.769  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:32.769  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752973721
+12-20 15:49:32.769  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:32.770  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:33.550  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653571 ms)
+12-20 15:49:33.890  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:33.892  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752973891
+12-20 15:49:34.551  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653566 ms)
+12-20 15:49:34.771  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:34.771  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1948, checksum: 85710timestamp(s): 1797752975 (Sun Dec 20 15:49:35 GMT+08:00 2026)
+12-20 15:49:34.771  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:34.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:34.773  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752975723
+12-20 15:49:34.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:34.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:35.551  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653566 ms)
+12-20 15:49:35.891  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:35.892  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752975891
+12-20 15:49:35.911  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13400
+12-20 15:49:36.551  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653568 ms)
+12-20 15:49:36.775  6939  8313 E SocketChannelReadTask: MessageHeader --------------------------------
+12-20 15:49:36.775  6939  8313 E SocketChannelReadTask: length: 63, seqId: 1949, checksum: 85710timestamp(s): 1797752977 (Sun Dec 20 15:49:37 GMT+08:00 2026)
+12-20 15:49:36.775  6939  8313 E SocketChannelReadTask: cmd: from=PHONE|format=PB3|type=SEND|category=CONTROL|method=heartbeat(1)10--------------------------------
+12-20 15:49:36.776  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:36.776  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752977723
+12-20 15:49:36.776  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:36.777  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:37.551  6939  8321 V WifiDisplaySink: avg. latency = 0 ms (max 12653567 ms)
+
+===== CarLink 用到的 tag 统计（前 40）=====
+   2349 ESDS
+    747 SocketChannelReadTask:
+    646 WifiDisplaySink:
+    636 UCar_ControlManager:
+    406 UCar_TimerManager:
+    205 UCar_UCarAdapter:
+    191 UCar_AudioQueueManager-pcm@STREAM_CAST_MUSIC:
+    145 UCar_UibcManager:
+     53 UCar_UCarSurfaceView:
+     50 UCarDemoActivity:
+     37 UCar_VideoQueueManager:
+     26 EmptyMediaHelper:
+     20 UCar_AudioPlayerMgr:
+     12 liblog
+      9 UCar_AudioPlayer@STREAM_NOTIFICATION.Play:
+      8 UCar_AudioQueueManager-aac@STREAM_CAST_MUSIC:
+      6 PhoneDataListenerImpl:
+      5 UCar_AudioPlayer:
+      5 AudioTrack:
+      4 UCar_AudioQueueManager-pcm@STREAM_NOTIFICATION:
+      3 om.wt.phonelin:
+      3 am_on_start_called:
+      3 am_on_resume_called:
+      2 am_on_stop_called:
+      2 am_on_restart_called:
+      2 am_on_paused_called:
+      2 UCar_UCarAudioManager:
+      2 UCar_AudioPlayer@STREAM_CAST_MUSIC.Play:
+      2 AudioManager:
+      1 am_on_create_called:
+      1 am_on_activity_result_called:
+      1 AudioQueueManager-pcm@STREAM_NOTIFICATION:
+      1 AudioPlayer@STREAM_NOTIFICATION.Play:
+
+===== eryalinkcore PID 2637 最近 100 行 =====
+12-20 15:17:33.156  2637  2637 I auditd  : type=1400 audit(0.0:68): avc: denied { create } for comm="eryalinkcore" scontext=u:r:eryalinkcore:s0 tcontext=u:r:eryalinkcore:s0 tclass=tcp_socket permissive=1
+12-20 15:17:33.156  2637  2637 I auditd  : type=1400 audit(0.0:69): avc: denied { net_raw } for comm="eryalinkcore" capability=13 scontext=u:r:eryalinkcore:s0 tcontext=u:r:eryalinkcore:s0 tclass=capability permissive=1
+12-20 15:17:33.156  2637  2637 I auditd  : type=1400 audit(0.0:70): avc: denied { setopt } for comm="eryalinkcore" scontext=u:r:eryalinkcore:s0 tcontext=u:r:eryalinkcore:s0 tclass=tcp_socket permissive=1
+12-20 15:17:33.156  2637  2637 I auditd  : type=1400 audit(0.0:71): avc: denied { bind } for comm="eryalinkcore" scontext=u:r:eryalinkcore:s0 tcontext=u:r:eryalinkcore:s0 tclass=tcp_socket permissive=1
+12-20 15:17:33.156  2637  2637 I auditd  : type=1400 audit(0.0:72): avc: denied { name_bind } for comm="eryalinkcore" src=10477 scontext=u:r:eryalinkcore:s0 tcontext=u:object_r:port:s0 tclass=tcp_socket permissive=1
+
+===== eryalinkcore 用到的 tag 统计（前 20）=====
+      5 auditd
+
+===== 关键词匹配日志（最近 150 行）=====
+12-20 15:48:48.760  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:48:49.877  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:48:49.878  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752929877
+12-20 15:48:50.763  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:48:50.763  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752931708
+12-20 15:48:50.764  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:48:50.764  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:48:51.877  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:48:51.879  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752931877
+12-20 15:48:52.766  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:48:52.766  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752933708
+12-20 15:48:52.766  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:48:52.767  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:48:53.434  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13000
+12-20 15:48:53.878  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:48:53.880  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752933878
+12-20 15:48:54.770  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:48:54.770  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752935709
+12-20 15:48:54.770  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:48:54.771  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:48:55.878  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:48:55.881  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752935878
+12-20 15:48:56.759  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:48:56.759  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752937710
+12-20 15:48:56.759  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:48:56.761  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:48:57.879  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:48:57.882  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752937879
+12-20 15:48:58.770  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:48:58.770  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752939710
+12-20 15:48:58.770  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:48:58.771  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:48:59.880  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:48:59.881  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752939880
+12-20 15:49:00.760  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:00.760  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752941711
+12-20 15:49:00.760  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:00.761  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:01.880  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:01.882  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752941880
+12-20 15:49:02.766  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:02.766  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752943711
+12-20 15:49:02.767  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:02.767  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:03.881  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:03.883  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752943881
+12-20 15:49:04.342  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13100
+12-20 15:49:04.776  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:04.776  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752945711
+12-20 15:49:04.776  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:04.777  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:05.881  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:05.883  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752945881
+12-20 15:49:06.769  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:06.769  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752947712
+12-20 15:49:06.770  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:06.771  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:07.882  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:07.884  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752947882
+12-20 15:49:08.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:08.772  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752949713
+12-20 15:49:08.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:08.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:09.883  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:09.884  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752949883
+12-20 15:49:10.343  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13200
+12-20 15:49:10.765  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:10.766  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752951713
+12-20 15:49:10.766  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:10.767  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:11.883  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:11.886  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752951883
+12-20 15:49:12.767  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:12.767  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752953714
+12-20 15:49:12.767  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:12.768  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:13.884  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:13.886  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752953884
+12-20 15:49:14.809  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:14.810  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752955715
+12-20 15:49:14.810  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:14.811  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:15.885  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:15.887  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752955885
+12-20 15:49:16.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:16.773  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752957716
+12-20 15:49:16.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:16.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:17.885  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:17.887  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752957885
+12-20 15:49:18.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:18.772  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752959716
+12-20 15:49:18.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:18.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:19.886  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:19.888  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752959886
+12-20 15:49:20.532  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13300
+12-20 15:49:20.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:20.772  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752961717
+12-20 15:49:20.772  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:20.773  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:21.887  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:21.888  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752961887
+12-20 15:49:22.769  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:22.769  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752963718
+12-20 15:49:22.769  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:22.770  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:23.887  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:23.890  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752963887
+12-20 15:49:24.779  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:24.779  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752965719
+12-20 15:49:24.779  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:24.780  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:25.888  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:25.889  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752965888
+12-20 15:49:26.770  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:26.770  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752967719
+12-20 15:49:26.771  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:26.772  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:27.888  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:27.890  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752967889
+12-20 15:49:28.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:28.773  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752969720
+12-20 15:49:28.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:28.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:29.889  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:29.891  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752969889
+12-20 15:49:30.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:30.772  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752971721
+12-20 15:49:30.772  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:30.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:31.890  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:31.891  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752971890
+12-20 15:49:32.769  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:32.769  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752973721
+12-20 15:49:32.769  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:32.770  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:33.890  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:33.892  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752973891
+12-20 15:49:34.772  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:34.773  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752975723
+12-20 15:49:34.773  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:34.774  6939  7188 I UCar_TimerManager: schedule heart beat timer
+12-20 15:49:35.891  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:49:35.892  6939  8326 I UCar_ControlManager: sendHeartBeat to phone succeeded,1797752975891
+12-20 15:49:35.911  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13400
+12-20 15:49:36.776  6939  8306 I UCar_ControlManager: handlePhoneHeartbeat
+12-20 15:49:36.776  6939  8306 I UCar_UCarAdapter: onHeartbeat, timeStamp = 1797752977723
+12-20 15:49:36.776  6939  7188 I UCar_TimerManager: cancel heart beat timer
+12-20 15:49:36.777  6939  7188 I UCar_TimerManager: schedule heart beat timer
+
+===== 诊断完成 =====
+结果文件: /sdcard/1/CarLink诊断结果_20261220_154926.txt
+把这个文件发给对方即可。
