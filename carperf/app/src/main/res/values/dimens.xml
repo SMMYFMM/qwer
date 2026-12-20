@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_padding">20dp</dimen>
+    <dimen name="card_radius">22dp</dimen>
+    <dimen name="card_gap">12dp</dimen>
+    <dimen name="rail_width">88dp</dimen>
+</resources>
