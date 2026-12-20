@@ -1,0 +1,41 @@
+#!/bin/sh
+file=""
+append=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -f) file="$2"; shift 2 ;;
+    -a) append=1; shift ;;
+    -T) shift 2 ;;
+    -v|-s) shift 2 ;;
+    *) shift ;;
+  esac
+done
+[ -z "$file" ] && exit 1
+if [ "$append" -eq 0 ]; then : > "$file"; fi
+CNT="${FAKE_LOGCAT_COUNTER:-/workspace/test_v30/logcat.counter}"
+n=0
+[ -f "$CNT" ] && n=$(cat "$CNT")
+n=$((n + 1))
+echo "$n" > "$CNT"
+ts=$(date '+%m-%d %H:%M:%S.000')
+if [ "${FAKE_LOGCAT_RESTART:-0}" = "1" ]; then
+  if [ "$n" -eq 1 ]; then
+    printf '%s  2654  5792 E cedarc  : OLD first slice of the frame is not 0\n' "$ts" >> "$file"
+    sleep 1
+    exit 0
+  else
+    printf '%s  2654  5792 E cedarc  : NEW first slice of the frame is not 0\n' "$ts" >> "$file"
+    sleep 100
+    exit 0
+  fi
+fi
+if [ "${FAKE_PARTIAL:-0}" = "1" ]; then
+  printf '%s  2654  5792 E cedarc  : here1: the first slice ' "$ts" >> "$file"
+  sleep 1
+  printf 'of the frame is not 0\n' >> "$file"
+  sleep 100
+  exit 0
+fi
+printf '%s  2654  5792 E cedarc  : first slice of the frame is not 0\n' "$ts" >> "$file"
+printf '%s  5394  5729 D ECSDK   : heartBeatLoop ING\n' "$ts" >> "$file"
+sleep 100

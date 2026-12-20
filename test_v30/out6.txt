@@ -1,0 +1,11 @@
+
+  [36m═══ 启动车机解码监控 · 1 分钟 · 间隔 1s · cedarc=W ═══[0m
+  [32m[OK][0m 已连接: 10.0.0.5:5555
+  [32m[OK][0m 权限: root
+  [2mSELinux: Permissive[0m
+  [32m[OK][0m 车机端脚本已推送
+  [32m[OK][0m 采集已启动（PID 4321），输出目录 /sdcard/decode_mon
+  [2m卡顿/花屏时，在另一个 Termux 窗口执行:[0m
+  [2m  bash "/workspace/test_v30/车机解码_主菜单.sh" 8[0m
+  [2m随时查看状态: bash "/workspace/test_v30/车机解码_主菜单.sh" 3[0m
+  [2m结束后取报告: bash "/workspace/test_v30/车机解码_主菜单.sh" 4[0m

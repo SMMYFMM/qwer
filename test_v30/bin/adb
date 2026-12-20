@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+import os, sys, shutil, pathlib, re
+ROOT = pathlib.Path('/workspace/test_v30/car')
+OUT = ROOT / 'decode_mon'
+REMOTE = ROOT / 'decode_monitor.sh'
+LOG = pathlib.Path('/workspace/test_v30/adb_calls.log')
+
+def log(s):
+    with open(LOG, 'a') as f: f.write(s + '\n')
+
+def map_path(p):
+    p = p.rstrip('\r')
+    if p.startswith('/sdcard/decode_mon'):
+        return pathlib.Path(str(OUT) + p[len('/sdcard/decode_mon'):])
+    if p == '/data/local/tmp/decode_monitor.sh':
+        return REMOTE
+    if p.startswith('/sdcard/'):
+        return pathlib.Path('/workspace/test_v30/sdcard') / p[len('/sdcard/'):]
+    return pathlib.Path(p)
+
+args = sys.argv[1:]
+log(' '.join(args))
+if not args:
+    sys.exit(1)
+cmd = args[0]
+if cmd == 'devices':
+    if os.environ.get('MOCK_CONNECTED','1') == '1':
+        print('List of devices attached')
+        print('10.0.0.5:5555\tdevice')
+    else:
+        print('List of devices attached')
+    sys.exit(0)
+if cmd == 'connect':
+    print('connected to ' + (args[1] if len(args)>1 else ''))
+    sys.exit(0)
+if cmd == 'root':
+    sys.exit(0)
+if cmd == 'push':
+    if len(args) < 3: sys.exit(1)
+    src, dst = args[1], map_path(args[2])
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    sys.exit(0)
+if cmd == 'pull':
+    if len(args) < 3: sys.exit(1)
+    src, dst = map_path(args[1]), pathlib.Path(args[2])
+    if not src.exists() or src.is_dir():
+        sys.exit(1)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    sys.exit(0)
+if cmd == 'shell':
+    shcmd = ' '.join(args[1:])
+    log('SHELL: ' + shcmd)
+    if shcmd.strip() == 'id -u':
+        print('0'); sys.exit(0)
+    if shcmd.strip() == 'getenforce':
+        print('Permissive'); sys.exit(0)
+    if shcmd.strip() == 'setenforce 0':
+        sys.exit(0)
+    m = re.search(r'cat\s+/sdcard/decode_mon/state\.txt', shcmd)
+    if m:
+        p = OUT / 'state.txt'
+        if p.exists(): sys.stdout.write(p.read_text(errors='ignore'))
+        sys.exit(0)
+    m = re.search(r'cat\s+/sdcard/decode_mon/heartbeat', shcmd)
+    if m:
+        p = OUT / 'heartbeat'
+        if p.exists(): sys.stdout.write(p.read_text(errors='ignore'))
+        sys.exit(0)
+    if 'rm -rf /sdcard/decode_mon' in shcmd:
+        if OUT.exists(): shutil.rmtree(OUT)
+        if 'rm -f /data/local/tmp/decode_monitor.sh' in shcmd:
+            if REMOTE.exists(): REMOTE.unlink()
+        if 'mkdir -p /sdcard/decode_mon' in shcmd:
+            OUT.mkdir(parents=True, exist_ok=True)
+        sys.exit(0)
+    if 'touch /sdcard/decode_mon/STOP' in shcmd:
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / 'STOP').write_text('')
+        # 模拟车机看到 STOP 后很快收尾
+        if os.environ.get('MOCK_FINISH_ON_STOP','1') == '1':
+            (OUT / 'state.txt').write_text('STATUS=FINISHED\nPID=1234\n')
+        sys.exit(0)
+    if 'chmod 755 /data/local/tmp/decode_monitor.sh' in shcmd:
+        sys.exit(0)
+    m = re.search(r'kill -0\s+(\d+)', shcmd)
+    if m:
+        sys.exit(0 if os.environ.get('MOCK_PID_ALIVE','1') == '1' else 1)
+    if 'setsid sh /data/local/tmp/decode_monitor.sh' in shcmd:
+        # 模拟启动成功，写 state
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / 'state.txt').write_text('STATUS=RUNNING\nPID=4321\nSTART=1\nDURATION=60\nINTERVAL=5\nELAPSED=0\nNOW=1\nTIMEOUT=0\nRESET=0\nNOBUF=0\nDROP=0\nBUFWARN=0\nBADSLICE=0\nCEDE=0\nCPU_MIN=NA\nCPU_MAX=NA\n')
+        sys.exit(0)
+    sys.exit(0)
+sys.exit(0)

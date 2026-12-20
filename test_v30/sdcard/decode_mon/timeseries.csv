@@ -1,0 +1,5 @@
+elapsed,ve_timeout,reset,nobuf,iframedrop,bufwarn,bad_slice,cedarc_e,decoder_cpu
+0,0,0,0,0,0,1,1,NA
+1,0,0,0,0,0,1,1,NA
+2,0,0,0,0,0,2,2,NA
+3,0,0,0,0,0,2,2,NA

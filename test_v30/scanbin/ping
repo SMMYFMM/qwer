@@ -1,0 +1,5 @@
+#!/bin/sh
+for last; do :; done
+[ "$last" = "10.158.125.188" ] && exit 0
+[ "$last" = "127.0.0.1" ] && exit 0
+exit 1
