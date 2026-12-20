@@ -1,0 +1,21 @@
+#!/bin/sh
+file=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -f) file="$2"; shift 2 ;;
+    -a) shift ;;
+    -T) shift 2 ;;
+    -v|-s) shift 2 ;;
+    *) shift ;;
+  esac
+done
+[ -z "$file" ] && exit 1
+ts=$(date '+%m-%d %H:%M:%S.000')
+printf '%s  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13300\n' "$ts" >> "$file"
+printf '%s  6939  8321 V UCar_VideoQueueManager: buffer queue size: 2, total: 13310\n' "$ts" >> "$file"
+printf '%s  6939  8313 E SocketChannelReadTask: MessageHeader heartbeat\n' "$ts" >> "$file"
+printf '%s  6939  8321 I WifiDisplaySink: avg. latency = 0 ms\n' "$ts" >> "$file"
+printf '%s  6939  8325 I UCar_ControlManager: sendHeartBeat\n' "$ts" >> "$file"
+printf '%s  6939  8321 I UCar_AudioQueueManager-pcm@STREAM_CAST_MUSIC: queue\n' "$ts" >> "$file"
+printf '%s  6939  8321 E cedarc  : here1: the first slice of the frame is not 0\n' "$ts" >> "$file"
+sleep 100

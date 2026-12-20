@@ -1,0 +1,11 @@
+=== 首次解码错误现场 @ 第 0 秒（最近 2000 行内）===
+--- 错误关键词命中行（最多30条）---
+7:12-20 15:54:29.000  6939  8321 E cedarc  : here1: the first slice of the frame is not 0
+--- 首次错误前后各40行上下文 ---
+12-20 15:54:29.000  6939  8321 V UCar_VideoQueueManager: buffer queue size: 0, total: 13300
+12-20 15:54:29.000  6939  8321 V UCar_VideoQueueManager: buffer queue size: 2, total: 13310
+12-20 15:54:29.000  6939  8313 E SocketChannelReadTask: MessageHeader heartbeat
+12-20 15:54:29.000  6939  8321 I WifiDisplaySink: avg. latency = 0 ms
+12-20 15:54:29.000  6939  8325 I UCar_ControlManager: sendHeartBeat
+12-20 15:54:29.000  6939  8321 I UCar_AudioQueueManager-pcm@STREAM_CAST_MUSIC: queue
+12-20 15:54:29.000  6939  8321 E cedarc  : here1: the first slice of the frame is not 0

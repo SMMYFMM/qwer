@@ -1,0 +1,5 @@
+elapsed,ve_timeout,reset,nobuf,iframedrop,bufwarn,bad_slice,cedarc_e,decoder_cpu,car_ctrl,car_vid,car_aud,car_net,car_qbuf
+0,0,0,0,0,0,1,1,NA,1,2,1,2,1
+1,0,0,0,0,0,1,1,NA,1,2,1,2,1
+2,0,0,0,0,0,1,1,NA,1,2,1,2,1
+3,0,0,0,0,0,1,1,NA,1,2,1,2,1
